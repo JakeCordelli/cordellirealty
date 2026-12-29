@@ -373,32 +373,16 @@
         .filter-button .label { display: block; font-size: 0.78rem; font-weight: 700; }
         .filter-button .total { display: block; margin-top: 2px; font-size: 0.70rem; opacity: 0.82; }
 
-        .section-heading, .listing-tools { display: flex; align-items: center; gap: 14px; }
-        .section-heading { justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; }
+        .section-heading { display: flex; align-items: center; gap: 14px; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; }
         .section-heading h2 { margin: 5px 0 0; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; line-height: 1; }
         .section-heading-copy { color: var(--muted); font-size: .9rem; }
-        .listing-tools { margin-left: auto; }
         .carousel-shell { position: relative; }
-        .property-search { min-width: 0; }
-        .property-search, .carousel-arrow {
-            min-height: 44px;
-            border: 1px solid var(--gold-soft);
-            border-radius: 8px;
+        .carousel-arrow {
             background: var(--paper);
             color: var(--ink);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 9px;
-            padding: 0 14px;
-            font-size: .87rem;
-            font-weight: 600;
-        }
-        .property-search { width: min(310px, 100%); color: var(--muted); }
-        .property-search input { flex: 1; min-width: 0; padding: 0; border: 0; height: 40px; background: none; font-weight: 400; font-family: inherit; font-size: 1rem; color: var(--ink); }
-        .property-search input::placeholder { color: var(--muted); }
-        .listing-tools svg { width: 18px; height: 18px; }
-        .carousel-arrow {
             position: absolute;
             z-index: 5;
             top: var(--image-center, 40%);
@@ -407,7 +391,7 @@
             min-height: 40px;
             padding: 0;
             border-radius: 50%;
-            border-color: var(--line);
+            border: 1px solid var(--line);
             box-shadow: 0 5px 16px rgba(0,0,0,.16);
         }
         .carousel-arrow svg { width: 18px; height: 18px; }
@@ -415,8 +399,6 @@
         .carousel-arrow.next { right: -18px; }
         .carousel-arrow:disabled { opacity: .36; cursor: default; }
         .carousel-arrow:enabled:hover { border-color: var(--accent); background: var(--paper-2); }
-        #no-matches { text-align: center; padding: 40px 15px; background: var(--paper); border-radius: 12px; }
-        #clear-search { color: var(--accent); background: none; border: none; text-decoration: underline; min-height: 44px; }
 
         .listing-track {
             position: relative;
@@ -528,33 +510,8 @@
         .listing-link { display: inline-flex; align-self: flex-end; margin-top: auto; align-items: center; gap: 5px; text-decoration: none; color: var(--accent); min-height: 44px; font-weight: 650; font-size: .85rem; }
         .listing-link:hover { text-decoration: underline; text-underline-offset: 4px; }
         .listing-link svg { width: 16px; height: 16px; }
-        .listing-media .zoom {
-            position: absolute; inset: 0; z-index: 2; background: transparent;
-            color: white; border: 0; cursor: zoom-in;
-        }
-        .zoom svg {
-            position: absolute; bottom: 10px; right: 10px; width: 36px; height: 36px;
-            padding: 9px; background: #0a2139bf; border-radius: 50%;
-        }
-        .zoom:hover svg { background: #0a2139; }
-        .listing-media img { transition: transform .36s ease; }
-        .listing-media:has(.zoom:hover) img { transform: scale(1.03); }
-        .listing-media span { pointer-events: none; }
         .media-fallback { align-content: center; }
         .media-fallback span { font: 1.1rem Georgia,serif; color: var(--ink-soft); }
-        #photo-viewer {
-            width: min(95vw, 1080px); max-width: 95vw; padding: 0; border: 0;
-            border-radius: 14px; color: var(--ink); background: var(--paper); box-shadow: var(--shadow);
-        }
-        #photo-viewer::backdrop { background: rgba(6,15,27,.84); }
-        #photo-image { width: 100%; max-height: 74vh; object-fit: contain; background: #0e1620; }
-        #photo-caption { padding: 14px 22px; text-align: center; font: 1.1rem/1.5 Georgia, serif; }
-        #close-photo {
-            position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; display: grid;
-            place-items: center; background: #112b44; border: 1px solid #ffffff88; border-radius: 50%; color: #fff;
-        }
-        #close-photo svg { width: 24px; height: 24px; }
-        html:has(#photo-viewer[open]) { overflow: hidden; }
 
         .about-section { padding: 12px 0 68px; }
         .about-panel {
@@ -863,10 +820,9 @@
         .footer-links { flex-wrap: wrap; }
         .footer-grid { padding-block: 20px; }
         :focus-visible { outline: 3px solid #1670bf; outline-offset: 3px; }
-        .proof-item:focus-visible, .filter-button:focus-visible, summary:focus-visible, .zoom:focus-visible { outline-offset: -4px; }
-        .filter-button[aria-pressed="true"]:focus-visible, .cta-banner :focus-visible, .zoom:focus-visible { outline-color: #54bcff; }
-        .property-search:focus-within { outline: 3px solid #1670bf; }
-        .property-search input:focus, .listings-section:focus { outline: none; }
+        .proof-item:focus-visible, .filter-button:focus-visible, summary:focus-visible { outline-offset: -4px; }
+        .filter-button[aria-pressed="true"]:focus-visible, .cta-banner :focus-visible { outline-color: #54bcff; }
+        .listings-section:focus { outline: none; }
 
         @media (max-width: 1210px) {
             .listing-track { --columns: 3; }
@@ -955,9 +911,7 @@
             .filter-bar { margin-bottom: 25px; }
             .filter-button { min-height: 56px; padding-inline: 5px; }
             .listing-heading { flex-basis: 100%; }
-            .listing-tools { width: 100%; gap: 8px; justify-content: space-between; }
             .section-heading-copy { font-size: .84rem; }
-            .listing-tools .property-search { flex: 1; width: auto; }
             .carousel-arrow { width: 40px; min-height: 40px; }
             .carousel-arrow.prev { left: -6px; }
             .carousel-arrow.next { right: -6px; }
@@ -1008,14 +962,12 @@
             .proof-item { padding-inline: 12px; gap: 9px; }
             .proof-item strong { font-size: .96rem; }
             .listing-body { padding: 14px; }
-            .property-search { padding-inline: 10px; gap: 5px; }
             .section-heading-copy { font-size: .79rem; }
             .review-dot { width: 32px; }
             .footer-links { gap: 0 10px; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
-            .listing-media:has(.zoom:hover) img { transform: none; }
         }
     </style>
     <noscript>
@@ -1102,13 +1054,7 @@
                         <div class="eyebrow" id="listing-eyebrow">Current Listings</div>
                         <h2 class="serif" id="listing-title">Properties for Sale</h2>
                     </div>
-                    <div class="listing-tools" id="listing-tools">
-                        <div id="listing-copy" class="section-heading-copy" role="status"></div>
-                        <label class="property-search" id="property-search" hidden>
-                            <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-                            <input type="search" id="search" placeholder="Street or town" aria-label="Search sold properties by street or town" aria-controls="listing-track" autocomplete="off">
-                        </label>
-                    </div>
+                    <div id="listing-copy" class="section-heading-copy" role="status"></div>
                 </div>
                 <noscript>
                     <p>For current listings and recent sales, <a href="tel:+12038564317">call (203) 856-4317</a> or <a href="mailto:Jake@CordelliRealty.com">send an email</a>.</p>
@@ -1119,18 +1065,8 @@
                     <button class="carousel-arrow next" id="next-listing" type="button" hidden aria-label="Next property" aria-controls="listing-track"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
                     <span id="listing-range" class="visually-hidden" role="status" aria-atomic="true"></span>
                 </div>
-                <div id="no-matches" hidden>No matching sales. <button type="button" id="clear-search">Clear search</button></div>
-                <div id="search-status" class="visually-hidden" role="status"></div>
             </div>
         </section>
-
-        <dialog id="photo-viewer" aria-labelledby="photo-caption">
-            <div class="photo-frame">
-                <button type="button" id="close-photo" aria-label="Close photo" autofocus><svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
-                <img id="photo-image" alt="" referrerpolicy="no-referrer">
-                <div id="photo-caption"></div>
-            </div>
-        </dialog>
 
         <section class="about-section" id="about">
             <div class="container">
@@ -1893,7 +1829,6 @@
             }
         };
         const icon = data => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${data}"/></svg>`;
-        const expandIcon = icon("M9 4H4v5m0-5 6 6m5-6h5v5m0-5-6 6M4 15v5h5m-5 0 6-6m10 1v5h-5m5 0-6-6");
         const externalIcon = icon("M7 17 17 7M7 7h10v10");
 
         function saleResult(item) {
@@ -1912,11 +1847,10 @@
             const result = saleResult(item);
             const role = status === "sold" && item.represented
                 ? `<span class="listing-role"><span class="visually-hidden">Represented </span>${escapeHTML(item.represented)}</span>` : "";
-            const zillow = item.listingUrl
+            const zillow = status !== "sold" && item.listingUrl
                 ? `<a class="listing-link" href="${escapeHTML(item.listingUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View ${street} on Zillow in a new tab">View on Zillow ${externalIcon}</a>` : "";
             const image = item.mediaSrc
-                ? `<img src="${escapeHTML(item.mediaSrc)}" alt="${escapeHTML(item.alt || item.street)}" loading="${index === 0 ? "eager" : "lazy"}" decoding="async" referrerpolicy="no-referrer">
-                   <button type="button" class="zoom" aria-label="Enlarge photo of ${street}" aria-haspopup="dialog" hidden>${expandIcon}</button>` : "";
+                ? `<img src="${escapeHTML(item.mediaSrc)}" alt="${escapeHTML(item.alt || item.street)}" loading="${index === 0 ? "eager" : "lazy"}" decoding="async" referrerpolicy="no-referrer">` : "";
             return `<article class="listing-card${item.status === "SOLD" ? " closed" : ""}" aria-label="${street}, ${city}">
                 <div class="listing-media">
                     <div class="media-fallback" aria-hidden="true">${houseIcon}<span>${street}</span></div>
@@ -1937,63 +1871,39 @@
 
         const track = byId("listing-track");
         const filterBar = byId("filter-bar");
-        const search = byId("search");
         const prev = byId("prev-listing");
         const next = byId("next-listing");
         const range = byId("listing-range");
-        const viewer = byId("photo-viewer");
-        const photo = byId("photo-image");
         let groupKey, cards = [];
-        let visibleCards = [];
 
-        // Enable zoom once the photo loads. Failed images leave the address visible.
-        track.addEventListener("load", event => {
-            if (event.target.matches("img")) {
-                event.target.nextElementSibling.hidden = typeof viewer.showModal !== "function";
-            }
-        }, true);
+        // Keep the address visible if a listing photo cannot load.
         track.addEventListener("error", event => {
             if (event.target.matches("img")) event.target.hidden = true;
         }, true);
-        track.addEventListener("click", event => {
-            const button = event.target.closest(".zoom");
-            if (!button) return;
-            const img = button.previousElementSibling;
-            photo.alt = img.alt;
-            photo.src = img.currentSrc || img.src;
-            const card = button.closest("article");
-            byId("photo-caption").textContent = card.getAttribute("aria-label") + " · " + card.querySelector(".listing-price").textContent;
-            viewer.showModal();
-        });
-        byId("close-photo").addEventListener("click", () => viewer.close());
-        viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
-        viewer.addEventListener("close", () => photo.removeAttribute("src"));
-        photo.addEventListener("error", () => { if (viewer.open) viewer.close(); });
 
         // Use the rendered card positions so paging stays accurate at every breakpoint.
         const columnCount = () => Number(getComputedStyle(track).getPropertyValue("--columns")) || 1;
         function firstIndex() {
             const x = track.getBoundingClientRect().left;
-            const index = visibleCards.findIndex(card => card.getBoundingClientRect().left >= x - card.offsetWidth / 2);
+            const index = cards.findIndex(card => card.getBoundingClientRect().left >= x - card.offsetWidth / 2);
             return Math.max(0, index);
         }
         function updatePager() {
-            if (!visibleCards.length) return;
+            if (!cards.length) return;
             const start = firstIndex() + 1;
-            const end = Math.min(start + columnCount() - 1, visibleCards.length);
-            const text = (end === start ? start : start + "–" + end) + " of " + visibleCards.length;
+            const end = Math.min(start + columnCount() - 1, cards.length);
+            const text = (end === start ? start : start + "–" + end) + " of " + cards.length;
             if (range.textContent !== text) range.textContent = text;
             prev.disabled = start <= 1;
-            next.disabled = end >= visibleCards.length;
+            next.disabled = end >= cards.length;
         }
         function layout() {
-            const overflow = visibleCards.length > columnCount();
+            const overflow = cards.length > columnCount();
             track.tabIndex = overflow ? 0 : -1;
             byId("listing-copy").classList.toggle("visually-hidden", groupKey === "sold");
-            byId("property-search").hidden = groupKey !== "sold";
             prev.hidden = next.hidden = !overflow;
             if (overflow) {
-                const mediaHeight = visibleCards[0].querySelector(".listing-media").offsetHeight;
+                const mediaHeight = cards[0].querySelector(".listing-media").offsetHeight;
                 track.parentElement.style.setProperty("--image-center", (mediaHeight / 2 + 4) + "px");
                 updatePager();
             } else {
@@ -2001,9 +1911,9 @@
             }
         }
         function goToCard(index) {
-            const card = visibleCards[Math.min(Math.max(0, index), visibleCards.length - 1)];
+            const card = cards[Math.min(Math.max(0, index), cards.length - 1)];
             if (!card) return;
-            const left = card.getBoundingClientRect().left - visibleCards[0].getBoundingClientRect().left;
+            const left = card.getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
             track.scrollTo({ left, behavior: reducedMotion.matches ? "auto" : "smooth" });
         }
         prev.addEventListener("click", () => goToCard(firstIndex() - 1));
@@ -2013,34 +1923,12 @@
         track.addEventListener("keydown", event => {
             if (event.target !== track) return;
             const current = firstIndex();
-            const target = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: visibleCards.length - 1 }[event.key];
+            const target = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: cards.length - 1 }[event.key];
             if (Number.isFinite(target)) {
                 event.preventDefault();
                 goToCard(target);
             }
         });
-        const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-        function applySearch() {
-            const terms = normalize(search.value).split(" ");
-            visibleCards = cards.filter((card, index) => {
-                const item = groups[groupKey].items[index];
-                const address = normalize(item.street + " " + item.locality);
-                card.hidden = !terms.every(term => address.includes(term));
-                return !card.hidden;
-            });
-            byId("no-matches").hidden = visibleCards.length > 0;
-            track.hidden = !visibleCards.length;
-            track.scrollLeft = 0;
-            byId("search-status").textContent = search.value ? visibleCards.length + (visibleCards.length === 1 ? " matching sale" : " matching sales") : "";
-            layout();
-        }
-        search.addEventListener("input", applySearch);
-        byId("clear-search").addEventListener("click", () => {
-            search.value = "";
-            applySearch();
-            search.focus();
-        });
-
         filterBar.innerHTML = Object.entries(groups).map(([key, group]) =>
             `<button class="filter-button" type="button" data-group="${key}" aria-controls="listing-track"><span class="label">${group.label} (${group.items.length})</span><span class="total">${formatTotal(total(group.items))}</span></button>`
         ).join("");
@@ -2058,8 +1946,8 @@
                 track.innerHTML = group.items.map(cardMarkup).join("");
                 cards = [...track.children];
             }
-            search.value = "";
-            applySearch();
+            track.scrollLeft = 0;
+            layout();
         }
         buttons.forEach(button => button.addEventListener("click", () => {
             const key = button.dataset.group;
