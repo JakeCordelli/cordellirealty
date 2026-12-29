@@ -23,7 +23,16 @@
     <meta name="twitter:description" content="Residential and commercial real estate representation throughout Connecticut.">
     <meta name="twitter:image" content="https://cordellirealty.com/social-preview.png">
     <meta name="theme-color" content="#f4f0e8" id="theme-color-meta">
-    <title>Cordelli Realty | Connecticut Real Estate</title>
+    <title>Cordelli Realty | Connecticut Residential &amp; Commercial Sales</title>
+    <script>
+        // Apply an explicit choice before painting. First visits start in light mode.
+        try {
+            if (localStorage.getItem("cordelli-theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+                document.getElementById("theme-color-meta").content = "#121820";
+            }
+        } catch { /* Storage can be disabled in private browsing. */ }
+    </script>
 
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/JakeCordelli/cordellirealty/main/favIcon.png">
 
@@ -56,8 +65,9 @@
             --paper-2: #faf7f0;
             --ink: #15283b;
             --ink-soft: #35414a;
-            --muted: #73726f;
-            --gold: #aa8b4c;
+            --muted: #5f6468;
+            --accent: #795b24;
+            --gold: #a08042;
             --gold-soft: #d8c7a2;
             --navy: #112b44;
             --navy-2: #1c466a;
@@ -74,7 +84,8 @@
             --paper-2: #202a35;
             --ink: #f1eadf;
             --ink-soft: #d6d0c7;
-            --muted: #aaa69e;
+            --muted: #bab7b2;
+            --accent: #e1c387;
             --gold: #d2b674;
             --gold-soft: #6e6044;
             --navy: #e8e1d6;
@@ -98,8 +109,8 @@
         }
 
         body, .site-header, .hero-card, .proof-strip, .listing-card, .about-panel,
-        .review-panel, .cta-banner, .site-footer, .filter-bar, .theme-toggle {
-            transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+        .client-review, .cta-banner, .site-footer, .filter-bar, .theme-toggle {
+            transition: border-color 180ms ease, box-shadow 180ms ease;
         }
 
         a { color: inherit; }
@@ -118,8 +129,8 @@
         }
 
         .eyebrow {
-            color: var(--gold);
-            font-size: 0.72rem;
+            color: var(--accent);
+            font-size: 0.8rem;
             font-weight: 700;
             letter-spacing: 0.18rem;
             text-transform: uppercase;
@@ -139,7 +150,7 @@
             min-height: 66px;
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 28px;
         }
 
         .wordmark {
@@ -162,7 +173,7 @@
         .nav-links a {
             color: var(--ink-soft);
             text-decoration: none;
-            font-size: 0.76rem;
+            font-size: 0.8rem;
             font-weight: 650;
             letter-spacing: 0.065rem;
             text-transform: uppercase;
@@ -170,22 +181,24 @@
 
         .theme-toggle {
             width: 62px;
-            height: 32px;
-            padding: 3px;
+            height: 34px;
+            flex-shrink: 0;
+            padding: 4px;
             border: 1px solid var(--gold-soft);
             border-radius: 999px;
             background: var(--paper);
             position: relative;
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 24px 24px;
+            justify-content: space-between;
             align-items: center;
             color: var(--ink);
         }
 
         .theme-toggle::before {
             position: absolute;
-            top: 3px;
-            left: 3px;
+            top: 4px;
+            left: 4px;
             width: 24px;
             height: 24px;
             border-radius: 50%;
@@ -194,47 +207,55 @@
             transition: transform 240ms ease;
         }
 
-        html[data-theme="dark"] .theme-toggle::before { transform: translateX(30px); }
+        html[data-theme="dark"] .theme-toggle::before { transform: translateX(28px); }
         .theme-toggle svg { width: 14px; height: 14px; z-index: 1; margin: auto; }
         .theme-toggle .sun { color: #fff; }
         .theme-toggle .moon { color: var(--ink); }
         html[data-theme="dark"] .theme-toggle .sun { color: var(--muted); }
         html[data-theme="dark"] .theme-toggle .moon { color: #1b2734; }
 
-        .hero { padding: 34px 0 22px; }
+        [hidden] { display: none !important; }
+        html { scroll-padding-top: 82px; }
+        .visually-hidden, .skip:not(:focus) {
+            position: absolute; height: 1px; width: 1px; padding: 0;
+            overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+        }
+        .skip:focus { position: fixed; top: 10px; left: 10px; z-index: 200; padding: 10px; background: var(--paper); }
+        .menu-toggle { display: none; }
+        .nav-links a, .footer-links a { display: inline-flex; min-height: 44px; align-items: center; }
+        .nav-links a:hover, .footer-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
+
+        .hero { padding: 26px 0 0; }
         .hero-card {
             position: relative;
-            min-height: 465px;
+            min-height: 378px;
             border: 1px solid var(--line);
-            border-radius: 30px;
-            background:
-                linear-gradient(90deg,
-                    color-mix(in srgb, var(--paper) 99%, transparent) 0%,
-                    color-mix(in srgb, var(--paper) 97%, transparent) 44%,
-                    color-mix(in srgb, var(--paper) 40%, transparent) 67%,
-                    rgba(255,255,255,0.05) 100%),
-                var(--hero-scene) right center / cover no-repeat;
+            border-radius: 24px;
+            background-color: var(--paper);
+            background-image:
+                linear-gradient(90deg, var(--paper) 1%,
+                    color-mix(in srgb, var(--paper) 97%, transparent) 39%,
+                    color-mix(in srgb, var(--paper) 89%, transparent) 55%,
+                    color-mix(in srgb, var(--paper) 4%, transparent) 78%),
+                var(--hero-scene);
+            background-position: center, right 55%;
+            background-size: cover;
             box-shadow: var(--shadow);
-            overflow: hidden;
             display: grid;
-            grid-template-columns: 230px minmax(0, 620px) 1fr;
+            grid-template-columns: clamp(160px, 17vw, 212px) minmax(0, 1fr);
             align-items: center;
-            gap: clamp(24px, 4vw, 48px);
-            padding: clamp(30px, 5vw, 58px);
+            gap: clamp(28px, 3vw, 44px);
+            padding: clamp(32px, 3.5vw, 48px);
         }
-
         html[data-theme="dark"] .hero-card {
-            background:
-                linear-gradient(90deg,
-                    rgba(26,34,44,0.99) 0%,
-                    rgba(26,34,44,0.96) 45%,
-                    rgba(26,34,44,0.60) 70%,
-                    rgba(26,34,44,0.25) 100%),
-                var(--hero-scene) right center / cover no-repeat;
+            background-image:
+                linear-gradient(90deg, var(--paper) 2%, rgba(26,34,44,.97) 40%,
+                    rgba(26,34,44,.91) 55%, rgba(26,34,44,.20) 79%),
+                var(--hero-scene);
         }
 
         .hero-portrait {
-            width: 220px;
+            width: 100%;
             aspect-ratio: 1;
             border-radius: 50%;
             overflow: hidden;
@@ -249,47 +270,39 @@
             border-radius: 50%;
             object-fit: cover;
             object-position: center;
+            transform: scale(1.104);
         }
-        .hero-copy { max-width: 660px; }
+
+
+        .hero-copy { max-width: 480px; }
         .hero-brand {
             margin: 0;
-            font-size: clamp(2.25rem, 4.4vw, 4.15rem);
+            font-size: clamp(2.4rem, 4.45vw, 3.75rem);
             font-weight: 500;
-            line-height: 0.98;
+            line-height: 1.02;
         }
-
         .credentials {
-            margin-top: 11px;
+            margin-top: 12px;
             color: var(--ink-soft);
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: clamp(1rem, 1.6vw, 1.22rem);
-            line-height: 1.35;
+            font: 1.125rem/1.4 Georgia, "Times New Roman", serif;
         }
-
-        .gold-rule { width: 50px; height: 2px; margin: 20px 0 17px; background: var(--gold); }
-        .hero-copy h2 {
-            max-width: 610px;
+        .gold-rule { width: 50px; height: 2px; margin: 18px 0 14px; background: var(--gold); }
+        .hero-message {
+            max-width: 24ch;
             margin: 0;
-            font-size: clamp(1.52rem, 2.65vw, 2.35rem);
+            text-wrap: balance;
+            font-size: clamp(1.45rem, 2.2vw, 1.85rem);
             font-weight: 500;
-            line-height: 1.12;
+            line-height: 1.16;
         }
-
-        .hero-copy p {
-            max-width: 610px;
-            margin: 12px 0 0;
-            color: var(--ink-soft);
-            font-size: 0.98rem;
-        }
-
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .hero-actions { display: flex; gap: 10px; margin-top: 23px; }
         .button {
             min-height: 46px;
             padding: 11px 18px;
             border: 1px solid transparent;
             border-radius: 7px;
             text-decoration: none;
-            font-size: 0.76rem;
+            font-size: 0.8rem;
             font-weight: 700;
             letter-spacing: 0.06rem;
             text-transform: uppercase;
@@ -298,9 +311,9 @@
             justify-content: center;
             gap: 9px;
         }
-        .button svg { width: 17px; height: 17px; }
+        .button svg { width: 18px; height: 18px; flex: none; }
         .button.primary { background: var(--navy); color: var(--paper); }
-        .button.secondary { border-color: var(--gold); background: color-mix(in srgb, var(--paper) 82%, transparent); color: var(--gold); }
+        .button.secondary { border-color: var(--accent); background: color-mix(in srgb, var(--paper) 82%, transparent); color: var(--accent); }
         html[data-theme="dark"] .button.primary { background: var(--gold); color: #17212c; }
 
         .proof-strip {
@@ -310,22 +323,30 @@
             background: var(--paper);
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
+            overflow: hidden;
         }
-
         .proof-item {
+            display: grid;
+            grid-template-columns: 50px minmax(0, 1fr);
+            align-items: center;
             min-height: 104px;
             padding: 18px 24px;
-            display: grid;
-            grid-template-columns: 50px 1fr;
-            align-items: center;
             gap: 12px;
+            text-decoration: none;
         }
         .proof-item + .proof-item { border-left: 1px solid var(--line); }
-        .proof-icon { color: var(--gold); font-size: 2.1rem; text-align: center; }
-        .proof-item strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 1.02rem; }
-        .proof-item span { display: block; color: var(--muted); font-size: 0.78rem; line-height: 1.35; }
+        .proof-icon { width: 30px; height: 30px; justify-self: center; color: #aa8b4c; }
+        html[data-theme="dark"] .proof-icon { color: var(--gold); }
+        .proof-item strong { display: block; color: var(--ink); font: 700 1.02rem/1.4 Georgia, "Times New Roman", serif; }
+        .proof-item small { display: block; margin-top: 2px; color: var(--muted); font-size: .8rem; line-height: 1.35; }
+        .proof-item:hover { background: var(--paper-2); }
+        .proof-item:hover strong { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+        .button:hover { box-shadow: 0 3px 12px rgba(0,0,0,.12); transform: translateY(-1px); }
+        .button:active { transform: none; }
+        .button { transition: transform .15s, box-shadow .15s; white-space: nowrap; }
 
-        .listings-section { padding: 42px 0 66px; }
+        .listings-section { position: relative; padding: 46px 0 48px; }
+        .anchor { position: absolute; top: 0; }
         .filter-bar {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -345,36 +366,73 @@
             color: var(--ink);
             text-align: center;
         }
+        .filter-button:hover { background: var(--paper-2); }
         .filter-button:last-child { border-right: 0; }
-        .filter-button.is-active { background: var(--navy); color: #fff; }
-        html[data-theme="dark"] .filter-button.is-active { background: var(--gold); color: #18222c; }
+        .filter-button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+        html[data-theme="dark"] .filter-button[aria-pressed="true"] { background: var(--gold); color: #18222c; }
         .filter-button .label { display: block; font-size: 0.78rem; font-weight: 700; }
         .filter-button .total { display: block; margin-top: 2px; font-size: 0.70rem; opacity: 0.82; }
 
-        .section-heading {
-            display: flex;
-            align-items: end;
-            justify-content: space-between;
-            gap: 24px;
-            margin-bottom: 20px;
-        }
+        .section-heading, .listing-tools { display: flex; align-items: center; gap: 14px; }
+        .section-heading { justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; }
         .section-heading h2 { margin: 5px 0 0; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; line-height: 1; }
-        .section-heading-copy { max-width: 520px; color: var(--muted); font-size: 0.9rem; }
-
+        .section-heading-copy { color: var(--muted); font-size: .9rem; }
+        .listing-tools { margin-left: auto; }
         .carousel-shell { position: relative; }
+        .property-search { min-width: 0; }
+        .property-search, .carousel-arrow {
+            min-height: 44px;
+            border: 1px solid var(--gold-soft);
+            border-radius: 8px;
+            background: var(--paper);
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 0 14px;
+            font-size: .87rem;
+            font-weight: 600;
+        }
+        .property-search { width: min(310px, 100%); color: var(--muted); }
+        .property-search input { flex: 1; min-width: 0; padding: 0; border: 0; height: 40px; background: none; font-weight: 400; font-family: inherit; font-size: 1rem; color: var(--ink); }
+        .property-search input::placeholder { color: var(--muted); }
+        .listing-tools svg { width: 18px; height: 18px; }
+        .carousel-arrow {
+            position: absolute;
+            z-index: 5;
+            top: var(--image-center, 40%);
+            transform: translateY(-50%);
+            width: 40px;
+            min-height: 40px;
+            padding: 0;
+            border-radius: 50%;
+            border-color: var(--line);
+            box-shadow: 0 5px 16px rgba(0,0,0,.16);
+        }
+        .carousel-arrow svg { width: 18px; height: 18px; }
+        .carousel-arrow.prev { left: -18px; }
+        .carousel-arrow.next { right: -18px; }
+        .carousel-arrow:disabled { opacity: .36; cursor: default; }
+        .carousel-arrow:enabled:hover { border-color: var(--accent); background: var(--paper-2); }
+        #no-matches { text-align: center; padding: 40px 15px; background: var(--paper); border-radius: 12px; }
+        #clear-search { color: var(--accent); background: none; border: none; text-decoration: underline; min-height: 44px; }
+
         .listing-track {
+            position: relative;
+            --columns: 4;
+            --gap: 18px;
             display: grid;
             grid-auto-flow: column;
-            grid-auto-columns: calc((100% - 42px) / 4);
-            gap: 14px;
+            grid-auto-columns: calc((100% + var(--gap)) / var(--columns) - var(--gap));
+            gap: var(--gap);
             overflow-x: auto;
+            overscroll-behavior-inline: contain;
             scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
             scrollbar-width: none;
-            padding: 2px 1px 12px;
+            padding: 3px 0 12px;
         }
         .listing-track::-webkit-scrollbar { display: none; }
-
         .listing-card {
             min-width: 0;
             border: 1px solid var(--line);
@@ -389,6 +447,7 @@
         .listing-media {
             position: relative;
             aspect-ratio: 4 / 3;
+            flex: none;
             overflow: hidden;
             background:
                 radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 42%),
@@ -396,7 +455,7 @@
         }
         .listing-media img { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; }
         .media-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); text-align: center; padding: 20px; }
-        .media-fallback svg { width: 58px; height: 58px; margin: 0 auto 8px; color: var(--gold); opacity: 0.75; }
+        .media-fallback svg { width: 58px; height: 58px; margin: 0 auto 8px; color: var(--accent); opacity: 0.75; }
         .media-fallback span { font-family: Georgia, "Times New Roman", serif; font-size: 0.96rem; }
         .status-badge {
             position: absolute;
@@ -407,13 +466,13 @@
             border-radius: 999px;
             background: var(--navy);
             color: #fff;
-            font-size: 0.62rem;
+            font-size: 0.68rem;
             font-weight: 800;
             letter-spacing: 0.09rem;
             text-transform: uppercase;
         }
         .status-badge.sold { background: #a84037; }
-        .status-badge.contract { background: #9b7842; }
+        .status-badge.contract { background: #795623; }
         /* Keep the FOR SALE pill readable in dark mode. Other statuses are unchanged. */
         html[data-theme="dark"] .status-badge:not(.sold):not(.contract) {
             background: #294d67;
@@ -422,87 +481,80 @@
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
         }
 
-        .listing-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
-        .listing-top { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: start; }
-        .listing-address { font-weight: 700; font-size: 0.92rem; line-height: 1.25; }
-        .listing-city { margin-top: 3px; color: var(--muted); font-size: 0.72rem; }
-        .listing-price { color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-size: 1rem; font-weight: 700; white-space: nowrap; }
-        .listing-over-asking { margin-top: 8px; font-size: 0.74rem; line-height: 1.5; color: var(--ink-soft); font-weight: 600; }
-        .listing-over-asking strong { color: var(--gold); }
-        .listing-over-asking.featured-result {
-            margin-top: 12px;
-            padding: 11px 13px;
-            border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
-            border-left: 4px solid var(--gold);
-            border-radius: 8px;
-            background: color-mix(in srgb, var(--gold) 12%, var(--paper));
-            color: var(--ink);
-            font-weight: 650;
+        .listing-body { container-type: inline-size; padding: 17px; display: flex; flex-direction: column; flex: 1; }
+        .listing-top { display: flex; flex-wrap: wrap; gap: 5px 8px; align-items: baseline; justify-content: space-between; }
+        @container (max-width: 310px) {
+            .listing-top .listing-price { flex-basis: 100%; order: -1; font-size: 1.3rem; }
         }
-        .listing-over-asking.featured-result strong {
-            display: block;
-            color: var(--ink);
-            font-size: 0.88rem;
+        .listing-address { font: 600 1.17rem/1.25 Georgia, serif; margin: 0; overflow-wrap: anywhere; }
+        .listing-city { margin-top: 3px; color: var(--muted); font-size: .86rem; }
+        .listing-price { color: var(--accent); font: 600 1.18rem/1.2 Georgia, serif; white-space: nowrap; }
+        .closed .listing-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+        .closed .listing-top .listing-price { order: 0; font-size: 1.05rem; }
+        .closed .listing-top .listing-address { font-family: inherit; font-size: .97rem; font-weight: 700; line-height: 1.28; }
+        .closed .listing-city { margin-top: 4px; font-size: .83rem; }
+        .listing-over-asking {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 .3em;
+            align-items: baseline;
+            margin-top: 9px;
+            font-size: .865rem;
+            font-weight: 600;
+            color: var(--ink-soft);
             line-height: 1.5;
         }
-        .listing-over-asking.featured-result .result-detail {
-            display: block;
-            margin-top: 4px;
-            color: var(--ink-soft);
-            font-weight: 500;
+        .listing-over-asking strong { font-weight: 750; color: var(--accent); }
+        .listing-over-asking span { white-space: nowrap; }
+        html[data-theme="dark"] .closed .listing-price,
+        html[data-theme="dark"] .listing-over-asking strong { color: var(--gold); }
+        @container (max-width: 268px) {
+            .closed .listing-top .listing-address { font-size: .91rem; }
+            .closed .listing-top .listing-price { font-size: 1rem; }
+            .listing-over-asking { font-size: .81rem; }
         }
-        .result-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            z-index: 3;
-            max-width: calc(100% - 100px);
-            padding: 7px 10px;
-            border-radius: 999px;
-            background: #f7edcf;
-            color: #3b2e16;
-            font-size: 0.60rem;
-            font-weight: 800;
-            letter-spacing: 0.025rem;
-            text-align: center;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+        @container (max-width: 215px) {
+            .closed .listing-top { grid-template-columns: 1fr; }
         }
-        html[data-theme="dark"] .result-badge {
-            background: #e8cf93;
-            color: #17212c;
+        .listing-specs { display: flex; flex-wrap: wrap; gap: 4px 0; padding: 12px 0; margin-top: 13px; border-block: 1px solid var(--line); }
+        .listing-specs > span { font-size: .81rem; font-weight: 600; white-space: nowrap; }
+        .closed .listing-specs { border: 0; padding: 0; margin-top: 15px; color: var(--muted); }
+        .closed .listing-specs > span { font-weight: 450; font-size: .81rem; }
+        .listing-specs > span + span::before { content: "•"; font-size: .7em; vertical-align: middle; margin: 0 6px; color: var(--muted); }
+        .listing-description:last-child { margin-bottom: 0; }
+        .listing-description { margin: 12px 0 14px; color: var(--ink-soft); font-size: .9rem; line-height: 1.55; overflow-wrap: anywhere; }
+        p.listing-role { font-size: .8rem; color: var(--muted); margin: auto 0 0; }
+        p.listing-role + .listing-link { margin-top: 6px; }
+        .listing-link { display: inline-flex; align-self: flex-end; margin-top: auto; align-items: center; gap: 5px; text-decoration: none; color: var(--accent); min-height: 44px; font-weight: 650; font-size: .85rem; }
+        .listing-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+        .listing-link svg { width: 16px; height: 16px; }
+        .listing-media .zoom {
+            position: absolute; inset: 0; z-index: 2; background: transparent;
+            color: white; border: 0; cursor: zoom-in;
         }
-        .listing-specs { margin-top: 13px; color: var(--muted); font-size: 0.70rem; line-height: 1.5; }
-        .listing-description { margin: 12px 0 0; color: var(--ink-soft); font-size: 0.74rem; line-height: 1.5; display: block; overflow: visible; -webkit-line-clamp: unset; -webkit-box-orient: initial; }
-        .listing-link {
-            margin-top: auto;
-            padding-top: 14px;
-            color: var(--gold);
-            text-decoration: none;
-            font-size: 0.72rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
+        .zoom svg {
+            position: absolute; bottom: 10px; right: 10px; width: 36px; height: 36px;
+            padding: 9px; background: #0a2139bf; border-radius: 50%;
         }
-
-        .carousel-arrow {
-            position: absolute;
-            top: 48%;
-            z-index: 5;
-            width: 38px;
-            height: 38px;
-            border: 1px solid var(--line);
-            border-radius: 50%;
-            background: var(--paper);
-            color: var(--ink);
-            box-shadow: 0 8px 22px rgba(0,0,0,0.10);
-            display: grid;
-            place-items: center;
+        .zoom:hover svg { background: #0a2139; }
+        .listing-media img { transition: transform .36s ease; }
+        .listing-media:has(.zoom:hover) img { transform: scale(1.03); }
+        .listing-media span { pointer-events: none; }
+        .media-fallback { align-content: center; }
+        .media-fallback span { font: 1.1rem Georgia,serif; color: var(--ink-soft); }
+        #photo-viewer {
+            width: min(95vw, 1080px); max-width: 95vw; padding: 0; border: 0;
+            border-radius: 14px; color: var(--ink); background: var(--paper); box-shadow: var(--shadow);
         }
-        .carousel-arrow svg { width: 17px; height: 17px; }
-        .carousel-arrow.prev { left: -18px; }
-        .carousel-arrow.next { right: -18px; }
-        .carousel-arrow:disabled { opacity: 0.25; cursor: default; }
+        #photo-viewer::backdrop { background: rgba(6,15,27,.84); }
+        #photo-image { width: 100%; max-height: 74vh; object-fit: contain; background: #0e1620; }
+        #photo-caption { padding: 14px 22px; text-align: center; font: 1.1rem/1.5 Georgia, serif; }
+        #close-photo {
+            position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; display: grid;
+            place-items: center; background: #112b44; border: 1px solid #ffffff88; border-radius: 50%; color: #fff;
+        }
+        #close-photo svg { width: 24px; height: 24px; }
+        html:has(#photo-viewer[open]) { overflow: hidden; }
 
         .about-section { padding: 12px 0 68px; }
         .about-panel {
@@ -522,40 +574,23 @@
             gap: 24px;
         }
         .about-panel summary::-webkit-details-marker { display: none; }
-        .about-title { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1; }
+        .about-title { margin: 0; font-weight: 500; text-wrap: balance; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1; }
         .about-subtitle { margin-top: 8px; color: var(--muted); font-size: 0.86rem; }
-        .about-toggle-label { min-width: 105px; padding: 9px 13px; border: 1px solid var(--gold-soft); border-radius: 999px; color: var(--gold); font-size: 0.68rem; font-weight: 700; text-align: center; }
+        .about-toggle-label { min-width: 105px; padding: 9px 13px; border: 1px solid var(--gold-soft); border-radius: 999px; color: var(--accent); font-size: 0.8rem; font-weight: 700; text-align: center; }
         .about-panel[open] .show-label { display: none; }
         .about-panel:not([open]) .hide-label { display: none; }
         .about-content { padding: 0 30px 30px; }
         .about-intro { max-width: 920px; margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
         .about-pillars { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 28px; }
         .pillar { padding: 21px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper-2); }
-        .pillar-icon { color: var(--gold); font-size: 1.7rem; }
+        .pillar-icon { color: var(--accent); font-size: 1.7rem; }
         .pillar h3 { margin: 11px 0 6px; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; }
-        .pillar p { margin: 0; color: var(--muted); font-size: 0.78rem; }
+        .pillar p { margin: 0; color: var(--muted); font-size: 0.875rem; }
         .about-table { margin-top: 28px; border-top: 1px solid var(--line); }
         .about-row { display: grid; grid-template-columns: 40px minmax(220px, 0.65fr) 1.35fr; gap: 18px; padding: 13px 6px; border-bottom: 1px solid var(--line); align-items: start; }
-        .about-num { color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-size: 1rem; }
-        .about-row strong { font-family: Georgia, "Times New Roman", serif; font-size: 0.94rem; font-weight: 500; }
-        .about-row span { color: var(--ink-soft); font-size: 0.80rem; }
-
-        .reviews-section { padding: 0 0 66px; }
-        .review-panel {
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            background: var(--paper);
-            padding: 34px;
-            display: grid;
-            grid-template-columns: 0.7fr 1.3fr auto;
-            align-items: center;
-            gap: 28px;
-        }
-        .review-panel h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 500; }
-        .review-copy { color: var(--ink-soft); font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1rem; }
-        .review-stars { margin-top: 8px; color: var(--gold); letter-spacing: 0.12rem; }
-        .review-actions { display: grid; gap: 8px; min-width: 170px; }
-        .review-actions a { padding: 10px 14px; border: 1px solid var(--gold-soft); border-radius: 999px; color: var(--gold); text-decoration: none; font-size: 0.70rem; font-weight: 700; text-align: center; }
+        .about-num { color: var(--accent); font-family: Georgia, "Times New Roman", serif; font-size: 1rem; }
+        .about-row strong { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; font-weight: 600; }
+        .about-row span { color: var(--ink-soft); font-size: 0.9rem; }
 
         .cta-section { padding: 0 0 42px; }
         .cta-banner {
@@ -580,78 +615,10 @@
         .site-footer { border-top: 1px solid var(--line); background: var(--paper); }
         .footer-grid { min-height: 108px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; }
         .footer-brand { font-family: Georgia, "Times New Roman", serif; font-size: 1.15rem; letter-spacing: 0.12rem; text-transform: uppercase; }
-        .footer-copy { margin-top: 5px; color: var(--muted); font-size: 0.72rem; }
+        .footer-copy { margin-top: 5px; color: var(--muted); font-size: 0.8rem; }
         .footer-links { display: flex; gap: 22px; }
-        .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.69rem; font-weight: 700; letter-spacing: 0.05rem; text-transform: uppercase; }
+        .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05rem; text-transform: uppercase; }
 
-        @media (max-width: 1000px) {
-            .hero-card { grid-template-columns: 190px 1fr; background-position: 72% center; }
-            .hero-card::after { content: ""; position: absolute; inset: 0; z-index: 0; background: color-mix(in srgb, var(--paper) 28%, transparent); }
-            .hero-portrait, .hero-copy { position: relative; z-index: 1; }
-            .hero-portrait { width: 185px; }
-            .listing-track { grid-auto-columns: calc((100% - 14px) / 2); }
-            .about-row { grid-template-columns: 32px 0.8fr 1.2fr; }
-        }
-
-        @media (max-width: 760px) {
-            .container { width: min(calc(100% - 24px), var(--max)); }
-            .nav { min-height: 60px; }
-            .nav-links { display: none; }
-            .hero { padding-top: 18px; }
-            .hero-card {
-                min-height: auto;
-                grid-template-columns: 1fr;
-                justify-items: center;
-                text-align: center;
-                padding: 34px 22px;
-                background:
-                    linear-gradient(180deg, color-mix(in srgb, var(--paper) 96%, transparent) 0%, color-mix(in srgb, var(--paper) 94%, transparent) 100%),
-                    var(--hero-scene) center / cover no-repeat;
-            }
-            html[data-theme="dark"] .hero-card {
-                background:
-                    linear-gradient(180deg, rgba(26,34,44,0.94), rgba(26,34,44,0.94)),
-                    var(--hero-scene) center / cover no-repeat;
-            }
-            .hero-portrait { width: 180px; border-radius: 50%; }
-            .gold-rule { margin-inline: auto; }
-            .hero-actions { justify-content: center; }
-            .proof-strip { grid-template-columns: 1fr; }
-            .proof-item + .proof-item { border-left: 0; border-top: 1px solid var(--line); }
-            .section-heading { display: block; }
-            .section-heading-copy { margin-top: 10px; }
-            .listing-track { grid-auto-columns: 84%; }
-            .carousel-arrow.prev { left: -6px; }
-            .carousel-arrow.next { right: -6px; }
-            .about-panel summary { padding: 22px 20px; }
-            .about-content { padding: 0 20px 24px; }
-            .about-pillars { grid-template-columns: 1fr; }
-            .about-row { grid-template-columns: 28px 1fr; gap: 10px; }
-            .about-row span { grid-column: 2; }
-            .review-panel { grid-template-columns: 1fr; text-align: center; }
-            .review-actions { display: flex; justify-content: center; }
-            .cta-banner { display: block; text-align: center; padding: 32px 22px; }
-            .cta-actions { justify-content: center; margin-top: 20px; }
-            .footer-grid { grid-template-columns: 1fr; text-align: center; padding: 25px 0; }
-            .footer-links { justify-content: center; flex-wrap: wrap; }
-        }
-
-        @media (max-width: 480px) {
-            .wordmark { font-size: 0.92rem; letter-spacing: 0.11rem; }
-            .theme-toggle { width: 56px; }
-            .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; border-radius: 999px; }
-            .filter-button { min-height: 56px; padding-inline: 5px; }
-            .filter-button .label { font-size: 0.66rem; }
-            .filter-button .total { font-size: 0.62rem; }
-            .listing-track { grid-auto-columns: 92%; }
-            .hero-brand { font-size: 2.25rem; }
-            .credentials { font-size: 0.95rem; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            * { scroll-behavior: auto !important; transition: none !important; }
-        }
-    
         /* Client review slideshow */
         .reviews-section {
             padding: 0 0 72px;
@@ -677,13 +644,13 @@
             justify-items: end;
             gap: 5px;
             color: var(--ink-soft);
-            font-size: 0.78rem;
+            font-size: 0.875rem;
             text-align: right;
         }
 
         .review-summary .review-stars {
             margin: 0;
-            color: var(--gold);
+            color: var(--accent);
             font-size: 1rem;
             letter-spacing: 0.13rem;
         }
@@ -742,7 +709,7 @@
         .client-review-stars {
             position: relative;
             z-index: 1;
-            color: var(--gold);
+            color: var(--accent);
             font-size: 0.95rem;
             letter-spacing: 0.14rem;
         }
@@ -785,7 +752,7 @@
         .client-review-footer div > span {
             margin-top: 3px;
             color: var(--muted);
-            font-size: 0.76rem;
+            font-size: 0.8rem;
         }
 
         .review-source {
@@ -800,11 +767,11 @@
         }
 
         .review-source--google {
-            color: #3568b8;
+            color: #265799;
         }
 
         .review-source--zillow {
-            color: #1277e1;
+            color: #125db0;
         }
 
         .review-arrow {
@@ -825,14 +792,8 @@
 
         .review-arrow:hover {
             transform: scale(1.05);
-            border-color: var(--gold);
+            border-color: var(--accent);
             background: var(--paper-2);
-        }
-
-        .review-arrow:focus-visible,
-        .review-dot:focus-visible {
-            outline: 3px solid color-mix(in srgb, var(--gold) 34%, transparent);
-            outline-offset: 3px;
         }
 
         .review-arrow svg {
@@ -843,32 +804,6 @@
             stroke-width: 1.8;
             stroke-linecap: round;
             stroke-linejoin: round;
-        }
-
-        .review-dots {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 15px;
-        }
-
-        .review-dot {
-            width: 8px;
-            height: 8px;
-            padding: 0;
-            border: 0;
-            border-radius: 50%;
-            background: color-mix(in srgb, var(--ink) 18%, transparent);
-            transition:
-                width 180ms ease,
-                background-color 180ms ease;
-        }
-
-        .review-dot.is-active {
-            width: 24px;
-            border-radius: 999px;
-            background: var(--gold);
         }
 
         .review-actions {
@@ -884,16 +819,16 @@
             padding: 10px 16px;
             border: 1px solid var(--gold-soft);
             border-radius: 999px;
-            color: var(--gold);
+            color: var(--accent);
             background: color-mix(in srgb, var(--paper) 72%, transparent);
             text-decoration: none;
-            font-size: 0.70rem;
+            font-size: 0.82rem;
             font-weight: 750;
             text-align: center;
         }
 
         .review-actions a:hover {
-            border-color: var(--gold);
+            border-color: var(--accent);
             background: var(--paper);
         }
 
@@ -901,173 +836,211 @@
             box-shadow: 0 18px 46px rgba(0, 0, 0, 0.23);
         }
 
-        @media (max-width: 720px) {
-            .reviews-section {
-                padding-bottom: 58px;
-            }
-
-            .reviews-heading {
-                display: grid;
-                gap: 12px;
-                text-align: center;
-            }
-
-            .review-summary {
-                justify-items: center;
-                text-align: center;
-            }
-
-            .review-carousel-shell {
-                grid-template-columns: 34px minmax(0, 1fr) 34px;
-                gap: 6px;
-            }
-
-            .review-arrow {
-                width: 34px;
-                height: 34px;
-            }
-
-            .client-review {
-                min-height: 300px;
-                padding: 30px 24px;
-            }
-
-            .client-review::before {
-                top: 16px;
-                right: 18px;
-                font-size: 5.5rem;
-            }
-
-            .client-review blockquote {
-                margin: 22px 0 26px;
-                font-size: clamp(1.18rem, 6vw, 1.48rem);
-            }
+        .pillar-icon { width: 28px; height: 28px; stroke-width: 1.55; }
+        .review-stars { color: var(--gold); }
+        html[data-theme="dark"] .review-source { color: #94c5ff; }
+        .review-dots { display: flex; align-items: center; justify-content: center; margin-top: 12px; }
+        .review-dot {
+            display: grid; place-items: center; padding: 0; width: 40px; height: 42px;
+            background: transparent; color: var(--ink); border: 0;
         }
-
-        @media (prefers-reduced-motion: reduce) {
-            .review-carousel-track,
-            .review-dot,
-            .review-arrow {
-                transition: none !important;
-            }
-        }
-
-
-
-        /* QA refinements: clean anchors, reliable focus states and larger tap targets. */
-        html {
-            scroll-padding-top: 82px;
-        }
-
-        .nav-links a,
-        .footer-links a {
-            min-height: 38px;
-            padding: 8px 2px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        a:focus-visible,
-        button:focus-visible,
-        summary:focus-visible {
-            outline: 3px solid color-mix(in srgb, var(--gold) 42%, transparent);
-            outline-offset: 3px;
-        }
-
-        .about-panel summary {
-            cursor: pointer;
-        }
-
-        /* Keep review indicators visually compact while providing a 30px hit target. */
-        .review-dots {
-            gap: 2px;
-            margin-top: 8px;
-        }
-
-        .review-dot,
-        .review-dot.is-active {
-            position: relative;
-            width: 30px;
-            height: 30px;
-            padding: 0;
-            border: 0;
-            border-radius: 50%;
-            background: transparent;
-        }
-
         .review-dot::before {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 8px;
-            height: 8px;
-            border-radius: 999px;
-            background: color-mix(in srgb, var(--ink) 18%, transparent);
-            content: "";
-            transform: translate(-50%, -50%);
-            transition: width 180ms ease, background-color 180ms ease;
+            width: 9px; height: 9px; border-radius: 999px; content: "";
+            background: color-mix(in srgb, var(--ink) 38%, transparent);
+            transition: width .18s;
         }
+        .review-dot[aria-pressed="true"]::before { width: 23px; background: var(--gold); }
+        .review-actions { margin-top: 10px; }
+        .review-actions a { min-height: 44px; }
+        .cta-banner { padding: 36px; }
+        .cta-banner h2 { line-height: 1.2; }
+        .cta-banner p { color: #f1f4f8; font-size: 1rem; }
+        .cta-banner p { text-wrap: balance; }
+        .contact-details { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; }
+        .contact-details a { text-underline-offset: 4px; font-weight: 500; display: inline-flex; align-items: center; min-height: 40px; }
+        .cta-actions { flex-shrink: 0; }
+        .cta-actions .button.secondary { background: #0d2840b8; }
+        .footer-links { flex-wrap: wrap; }
+        .footer-grid { padding-block: 20px; }
+        :focus-visible { outline: 3px solid #1670bf; outline-offset: 3px; }
+        .proof-item:focus-visible, .filter-button:focus-visible, summary:focus-visible, .zoom:focus-visible { outline-offset: -4px; }
+        .filter-button[aria-pressed="true"]:focus-visible, .cta-banner :focus-visible, .zoom:focus-visible { outline-color: #54bcff; }
+        .property-search:focus-within { outline: 3px solid #1670bf; }
+        .property-search input:focus, .listings-section:focus { outline: none; }
 
-        .review-dot.is-active::before {
-            width: 22px;
-            background: var(--gold);
+        @media (max-width: 1210px) {
+            .listing-track { --columns: 3; }
+            .hero-card { background-size: cover; }
+            .hero-actions .button, .cta-actions .button { padding-inline: 12px; letter-spacing: .03rem; }
         }
-
-        @media (max-width: 720px) {
-            html {
-                scroll-padding-top: 72px;
+        @media (max-width: 1040px) {
+            .hero-card, html[data-theme="dark"] .hero-card {
+                background-image: linear-gradient(90deg, var(--paper) 4%, color-mix(in srgb,var(--paper) 92%,transparent) 62%, color-mix(in srgb,var(--paper) 44%,transparent)), var(--hero-scene);
+                background-size: cover;
             }
-
+            .hero-copy { max-width: 420px; }
+            .nav, .nav-links { gap: 18px; }
+            .proof-item { grid-template-columns: 34px minmax(0, 1fr); padding: 15px; gap: 10px; }
+            .proof-item strong { font-size: 1rem; }
+            .proof-icon { width: 26px; height: 26px; }
+            .about-row { grid-template-columns: 24px .8fr 1.2fr; }
+            .cta-banner { display: block; text-align: center; }
+            .cta-actions, .contact-details { justify-content: center; }
+            .cta-actions { margin: 16px auto 0; }
+            .cta-banner p { margin: 12px auto 4px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 12px; text-align: center; }
+            .footer-links { justify-content: center; }
+        }
+        @media (max-width: 915px) {
+            .listing-track { --columns: 2; }
+            .proof-item { grid-template-columns: 1fr; align-content: start; text-align: center; gap: 8px; }
+            .hero-card { gap: 22px; }
+            .hero-message { font-size: 1.55rem; }
+        }
+        @media (max-width: 820px) {
+            html { scroll-padding-top: 70px; }
+            .container { width: min(calc(100% - 32px), var(--max)); }
+            .nav { min-height: 60px; gap: 12px; }
+            .menu-toggle {
+                display: grid; place-items: center; width: 44px; height: 44px;
+                padding: 0; margin-right: -8px; order: 1; border: 0; background: none; color: var(--ink);
+            }
+            .menu-toggle svg { width: 24px; height: 24px; }
+            .menu-toggle[aria-expanded="true"] .menu-icon,
+            .menu-toggle[aria-expanded="false"] .close-icon,
+            .menu-toggle[aria-expanded="false"] + .nav-links { display: none; }
             .nav-links {
-                display: none;
+                position: absolute; top: 100%; left: 0; right: 0;
+                display: grid; gap: 0; padding: 6px 20px 12px;
+                background: var(--paper); border-block: 1px solid var(--line);
+                max-height: calc(100dvh - 64px); overflow-y: auto; box-shadow: var(--shadow);
             }
-
-            .site-header .nav {
-                min-height: 60px;
+            .nav-links a { min-height: 48px; }
+            .nav-links a + a { border-top: 1px solid var(--line); }
+            .hero-card { padding: 28px 22px; gap: 18px; }
+            .hero-actions { gap: 8px; }
+            .hero-actions .button { font-size: .76rem; padding-inline: 10px; gap: 6px; }
+            .section-heading { gap: 12px; }
+            .carousel-arrow.prev { left: -9px; }
+            .carousel-arrow.next { right: -9px; }
+            .about-pillars { gap: 12px; }
+            .pillar { padding: 16px; }
+        }
+        @media (max-width: 700px) {
+            .hero { padding-top: 14px; }
+            .hero-card, html[data-theme="dark"] .hero-card {
+                background-image: linear-gradient(180deg, color-mix(in srgb,var(--paper) 10%, transparent) 1%, color-mix(in srgb,var(--paper) 16%,transparent) 13%, var(--paper) min(33%, 44vw)), var(--hero-scene);
+                background-size: cover, 100% auto;
+                background-repeat: no-repeat;
+                background-position: center, right top;
+                min-height: auto; border-radius: 19px;
+                grid-template-columns: minmax(0, 1fr);
+                justify-items: center; text-align: center;
+                padding: 21px 14px 23px; gap: 14px;
             }
+            .hero-portrait { width: 128px; box-shadow: 0 0 0 4px var(--paper), 0 4px 16px #0003; }
+            .hero-brand { font-size: 2.45rem; }
+            .credentials { font-size: 1.02rem; margin-top: 9px; }
+            .gold-rule { margin: 14px auto 12px; }
+            .hero-message { font-size: 1.35rem; margin-inline: auto; }
+            .hero-copy { width: 100%; }
+            .hero-actions, .cta-actions { margin: 18px auto 0; max-width: 410px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+            .hero-actions .button, .cta-actions .button { font-size: .83rem; text-transform: none; padding: 10px 4px; gap: 6px; letter-spacing: 0; }
+            .button svg { width: 16px; height: 16px; }
+            .proof-strip { grid-template-columns: 1fr; margin-top: 12px; }
+            .proof-item { grid-template-columns: 32px minmax(0, 1fr); text-align: left; min-height: 0; padding: 14px 16px; gap: 12px; }
+            .proof-item + .proof-item { border-left: 0; border-top: 1px solid var(--line); }
+            .listings-section { padding: 28px 0; }
+            .section-heading { align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+            .filter-bar { margin-bottom: 25px; }
+            .filter-button { min-height: 56px; padding-inline: 5px; }
+            .listing-heading { flex-basis: 100%; }
+            .listing-tools { width: 100%; gap: 8px; justify-content: space-between; }
+            .section-heading-copy { font-size: .84rem; }
+            .listing-tools .property-search { flex: 1; width: auto; }
+            .carousel-arrow { width: 40px; min-height: 40px; }
+            .carousel-arrow.prev { left: -6px; }
+            .carousel-arrow.next { right: -6px; }
+            .listing-track { --gap: 12px; }
+            .listing-body { padding: 15px; }
+            .listing-address { font-size: 1.14rem; }
+            .listing-price { font-size: 1.14rem; }
+            .about-section { padding: 0 0 42px; }
+            .about-panel summary { padding: 23px 20px; display: grid; gap: 15px; justify-items: start; }
+            .about-title { line-height: 1.14; }
+            .about-content { padding: 0 20px 24px; }
+            .about-pillars { grid-template-columns: 1fr; margin-top: 20px; }
+            .about-row { grid-template-columns: 20px 1fr; gap: 6px; padding-inline: 0; }
+            .about-row span { grid-column: 2; }
+            .reviews-section { padding-bottom: 42px; }
+            .reviews-heading { display: grid; grid-template-columns: 1fr; gap: 8px; text-align: center; margin-bottom: 15px; }
+            .review-summary { justify-items: center; text-align: center; }
+            .review-carousel-shell { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .review-carousel-viewport { grid-column: 1 / -1; grid-row: 1; }
+            .review-arrow { width: 44px; height: 44px; }
+            .review-arrow--next { justify-self: end; }
+            .review-dots { width: fit-content; margin: -43px auto 14px; position: relative; }
+            .review-dot { width: 36px; }
+            .client-review { padding: 24px; min-height: 260px; }
+            .client-review blockquote { margin: 18px 0 24px; font-size: clamp(1.2rem, 5.5vw, 1.5rem); }
+            .client-review::before { font-size: 5rem; top: 8px; right: 15px; }
+            .cta-banner { padding: 26px 14px; }
+            .contact-details { display: grid; gap: 0; justify-items: center; }
+            .footer-links { gap: 0 16px; }
+            .footer-links a { font-size: .74rem; letter-spacing: .01rem; }
         }
-
-
-        /* Full property descriptions with aligned card bottoms */
-        .listing-track {
-            align-items: stretch;
+        @media (max-width: 604px) {
+            .listing-track { --columns: 1; }
+            .listing-media { aspect-ratio: 16/10; }
+            .listing-body { padding: 18px; }
         }
-
-        .listing-card {
-            height: auto;
+        @media (max-width: 480px) {
+            .wordmark { font-size: 1rem; letter-spacing: .095rem; }
+            .container { width: calc(100% - 24px); }
+            .review-actions { gap: 6px; }
+            .review-actions a { font-size: .78rem; padding: 11px 9px; }
         }
-
-        .listing-body {
-            height: 100%;
+        @media (max-width: 374px) {
+            .wordmark { font-size: .92rem; letter-spacing: .07rem; }
+            .nav { gap: 6px; }
+            .hero-brand { font-size: 2.15rem; }
+            .hero-actions .button, .cta-actions .button { flex-direction: column; gap: 4px; font-size: .78rem; }
+            .proof-item { padding-inline: 12px; gap: 9px; }
+            .proof-item strong { font-size: .96rem; }
+            .listing-body { padding: 14px; }
+            .property-search { padding-inline: 10px; gap: 5px; }
+            .section-heading-copy { font-size: .79rem; }
+            .review-dot { width: 32px; }
+            .footer-links { gap: 0 10px; }
         }
-
-
-        /* Profile portrait: circular image only, without a square frame */
-        .hero-portrait,
-        .hero-portrait img {
-            border-radius: 50% !important;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+            .listing-media:has(.zoom:hover) img { transform: none; }
         }
-
-        .hero-portrait {
-            border: 0 !important;
-            background: transparent !important;
-            box-shadow: none !important;
-        }
-
-</style>
+    </style>
+    <noscript>
+        <style>
+            #filter-bar, #listing-track, .theme-toggle, .menu-toggle, .review-dots,
+            .review-arrow, .nav-links, .footer-links a[href="#sold"] { display: none; }
+            .review-carousel-shell { display: block; }
+        </style>
+    </noscript>
 </head>
 <body>
+    <a class="skip" href="#listings">Skip to listings</a>
     <header class="site-header">
         <div class="container nav">
             <a class="wordmark" href="#top">Cordelli Realty</a>
-            <nav class="nav-links" aria-label="Primary navigation">
-                <a href="#listings">Listings</a>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+            </button>
+            <nav class="nav-links" id="main-nav" aria-label="Primary navigation">
+                <a href="#listings">Listings</a><a href="#sold">Sold</a>
                 <a href="#about">About</a>
                 <a href="#reviews">Reviews</a>
                 <a href="#contact">Contact</a>
             </nav>
-            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
                 <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"></path></svg>
                 <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.5 8.5 0 1 0 20.3 15.4Z"></path></svg>
             </button>
@@ -1087,51 +1060,91 @@
                             Commercial &amp; Residential Sales
                         </div>
                         <div class="gold-rule" aria-hidden="true"></div>
-                        <h2 class="serif">Personal representation for important real estate decisions.</h2>
-                        <p>Residential and commercial real estate representation throughout Connecticut, handled directly by broker-owner Jake Cordelli.</p>
+                        <p class="serif hero-message">Personal representation for important real estate decisions.</p>
                         <div class="hero-actions">
-                            <a class="button primary" href="tel:2038564317"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"></path></svg>Call / Text Jake</a>
-                            <a class="button secondary" href="mailto:Jake@CordelliRealty.com?subject=Property%20Consultation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Request a Consultation</a>
+                            <a class="button primary" href="tel:+12038564317"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"></path></svg>Call</a>
+                            <a class="button secondary" href="sms:+12038564317"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9 8.5 10 10 0 0 1-4.4-1L3 20.5l1.2-4.6A8 8 0 0 1 3 11.5 9 9 0 0 1 12 3a9 9 0 0 1 9 8.5zM8 10h8m-8 4h5"/></svg>Text</a>
+                            <a class="button secondary" href="mailto:Jake@CordelliRealty.com?subject=Property%20Consultation"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="proof-strip" aria-label="Cordelli Realty advantages">
-                    <div class="proof-item"><div class="proof-icon">★</div><div><strong>5.0 Client Rating</strong><span>Verified feedback on Google and Zillow</span></div></div>
-                    <div class="proof-item"><div class="proof-icon">●</div><div><strong>Direct Broker-Owner Access</strong><span>Work directly with Jake from strategy through closing</span></div></div>
-                    <div class="proof-item"><div class="proof-icon">▥</div><div><strong>Residential + Commercial</strong><span>Homes, multifamily, investment and specialized assets</span></div></div>
-                </div>
+                <nav class="proof-strip" aria-label="Cordelli Realty advantages">
+                    <a class="proof-item" href="#reviews">
+                        <svg class="proof-icon" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
+                            <path d="m16 2 3.8 10 10.2.4-8 6.7 2.8 10.2L16 23.4l-8.8 5.9L10 19.1l-8-6.7 10.2-.4Z"/>
+                        </svg>
+                        <span><strong>5.0 Client Rating</strong><small>Verified feedback on Google and Zillow</small></span>
+                    </a>
+                    <a class="proof-item" href="#contact">
+                        <svg class="proof-icon" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
+                            <circle cx="16" cy="16" r="14"/>
+                        </svg>
+                        <span><strong>Direct Broker-Owner Access</strong><small>Work directly with Jake from strategy through closing</small></span>
+                    </a>
+                    <a class="proof-item" href="#listings">
+                        <svg class="proof-icon" viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" stroke-width="1.15" fill="none">
+                            <rect x="4" y="4" width="24" height="24"/>
+                            <path d="M8 4v24M12 4v24M16 4v24M20 4v24M24 4v24"/>
+                        </svg>
+                        <span><strong>Residential + Commercial</strong><small>Homes, multifamily, investment and specialized assets</small></span>
+                    </a>
+                </nav>
             </div>
         </section>
 
-        <section class="listings-section" id="listings">
+        <section class="listings-section" id="listings" aria-labelledby="listing-title" tabindex="-1">
+            <span class="anchor" id="sold" aria-hidden="true"></span>
             <div class="container">
-                <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Transaction status"></div>
+                <div class="filter-bar" id="filter-bar" role="group" aria-label="Transaction status"></div>
                 <div class="section-heading">
-                    <div><div class="eyebrow" id="listing-eyebrow">Current Listings</div><h2 class="serif" id="listing-title">Properties for Sale</h2></div>
-                    <div class="section-heading-copy" id="listing-copy">Active opportunities represented directly by Cordelli Realty.</div>
+                    <div class="listing-heading">
+                        <div class="eyebrow" id="listing-eyebrow">Current Listings</div>
+                        <h2 class="serif" id="listing-title">Properties for Sale</h2>
+                    </div>
+                    <div class="listing-tools" id="listing-tools">
+                        <div id="listing-copy" class="section-heading-copy" role="status"></div>
+                        <label class="property-search" id="property-search" hidden>
+                            <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+                            <input type="search" id="search" placeholder="Street or town" aria-label="Search sold properties by street or town" aria-controls="listing-track" autocomplete="off">
+                        </label>
+                    </div>
                 </div>
+                <noscript>
+                    <p>For current listings and recent sales, <a href="tel:+12038564317">call (203) 856-4317</a> or <a href="mailto:Jake@CordelliRealty.com">send an email</a>.</p>
+                </noscript>
                 <div class="carousel-shell">
-                    <button class="carousel-arrow prev" id="prev-listing" type="button" aria-label="Previous property"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"></path></svg></button>
-                    <div class="listing-track" id="listing-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Property listings" aria-live="polite"></div>
-                    <button class="carousel-arrow next" id="next-listing" type="button" aria-label="Next property"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"></path></svg></button>
+                    <button class="carousel-arrow prev" id="prev-listing" type="button" hidden aria-label="Previous property" aria-controls="listing-track"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                    <div class="listing-track" id="listing-track" tabindex="0" role="region" aria-labelledby="listing-title"></div>
+                    <button class="carousel-arrow next" id="next-listing" type="button" hidden aria-label="Next property" aria-controls="listing-track"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                    <span id="listing-range" class="visually-hidden" role="status" aria-atomic="true"></span>
                 </div>
+                <div id="no-matches" hidden>No matching sales. <button type="button" id="clear-search">Clear search</button></div>
+                <div id="search-status" class="visually-hidden" role="status"></div>
             </div>
         </section>
+
+        <dialog id="photo-viewer" aria-labelledby="photo-caption">
+            <div class="photo-frame">
+                <button type="button" id="close-photo" aria-label="Close photo" autofocus><svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+                <img id="photo-image" alt="" referrerpolicy="no-referrer">
+                <div id="photo-caption"></div>
+            </div>
+        </dialog>
 
         <section class="about-section" id="about">
             <div class="container">
                 <details class="about-panel" open>
                     <summary>
-                        <div><div class="about-title">Why Work Directly with Jake?</div><div class="about-subtitle">Broker-owner attention, high-value transaction experience and professional presentation.</div></div>
+                        <div><h2 class="about-title">Why Work Directly with Jake?</h2><div class="about-subtitle">Broker-owner attention, high-value transaction experience and professional presentation.</div></div>
                         <div class="about-toggle-label"><span class="show-label">Show Details</span><span class="hide-label">Hide Details</span></div>
                     </summary>
                     <div class="about-content">
                         <p class="about-intro">I’m Jake Cordelli, a licensed Connecticut real estate broker and the founder and owner of Cordelli Realty. I help clients buy and sell residential and commercial property with direct guidance, organized execution and a deliberately limited client load.</p>
                         <div class="about-pillars">
-                            <article class="pillar"><div class="pillar-icon">●●</div><h3>Personal Representation</h3><p>Every client works directly with the broker-owner rather than being handed off after the first conversation.</p></article>
-                            <article class="pillar"><div class="pillar-icon">▣</div><h3>Strong Presentation</h3><p>Professional photography and luxury-brand training help each property make a confident first impression.</p></article>
-                            <article class="pillar"><div class="pillar-icon">▥</div><h3>Analytical Execution</h3><p>A computer science background supports pricing research, lead tracking and disciplined follow-through.</p></article>
+                            <article class="pillar"><svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17 3.5a4 4 0 0 1 0 7.5M22 21v-2a4 4 0 0 0-3-3.9"/></svg><h3>Personal Representation</h3><p>You work directly with Jake from the first conversation through closing.</p></article>
+                            <article class="pillar"><svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><h3>Strong Presentation</h3><p>Professional photography and luxury-brand training help each property make a confident first impression.</p></article>
+                            <article class="pillar"><svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 17v-5m5 5V7m5 10V4"/></svg><h3>Analytical Execution</h3><p>A computer science background supports pricing research, lead tracking and disciplined follow-through.</p></article>
                         </div>
                         <div class="about-table">
                             <div class="about-row"><div class="about-num">1</div><strong>Former Sotheby’s agent</strong><span>Luxury-brand training and presentation standards brought into a boutique, owner-led real estate process.</span></div>
@@ -1155,7 +1168,7 @@
 
                     <div class="review-summary" aria-label="Five-star client feedback">
                         <div class="review-stars" aria-hidden="true">★★★★★</div>
-                        <span>Feedback from Google and Zillow</span>
+                        <span>Client ratings on Google and Zillow</span>
                     </div>
                 </div>
 
@@ -1181,13 +1194,13 @@
                         <div
                             class="review-carousel-track"
                             id="review-carousel-track"
-                            aria-live="polite"
+                            aria-live="off"
                         >
                             <article
                                 class="client-review"
                                 role="group"
                                 aria-roledescription="slide"
-                                aria-label="Review 1 of 3"
+                                aria-label="Review 1 of 6"
                             >
                                 <div class="client-review-stars" aria-label="Five stars">
                                     ★★★★★
@@ -1214,7 +1227,7 @@
                                 class="client-review"
                                 role="group"
                                 aria-roledescription="slide"
-                                aria-label="Review 2 of 3"
+                                aria-label="Review 2 of 6"
                                 aria-hidden="true"
                             >
                                 <div class="client-review-stars" aria-label="Five stars">
@@ -1242,7 +1255,7 @@
                                 class="client-review"
                                 role="group"
                                 aria-roledescription="slide"
-                                aria-label="Review 3 of 3"
+                                aria-label="Review 3 of 6"
                                 aria-hidden="true"
                             >
                                 <div class="client-review-stars" aria-label="Five stars">
@@ -1256,6 +1269,87 @@
                                 <div class="client-review-footer">
                                     <div>
                                         <strong>Matt V.</strong>
+                                        <span>Client Review</span>
+                                    </div>
+
+                                    <span class="review-source review-source--google">
+                                        Google
+                                    </span>
+                                </div>
+                            </article>
+
+                            <article
+                                class="client-review"
+                                role="group"
+                                aria-roledescription="slide"
+                                aria-label="Review 4 of 6"
+                                aria-hidden="true"
+                            >
+                                <div class="client-review-stars" aria-label="Five stars">
+                                    ★★★★★
+                                </div>
+
+                                <blockquote cite="https://sub.ireland724.info/s/explore/cordelli-realty-llc-203-856-4317">
+                                    “He came over and took amazing professional photos of my home…”
+                                </blockquote>
+
+                                <div class="client-review-footer">
+                                    <div>
+                                        <strong>Aaron C.</strong>
+                                        <span>Client Review</span>
+                                    </div>
+
+                                    <span class="review-source review-source--google">
+                                        Google
+                                    </span>
+                                </div>
+                            </article>
+
+                            <article
+                                class="client-review"
+                                role="group"
+                                aria-roledescription="slide"
+                                aria-label="Review 5 of 6"
+                                aria-hidden="true"
+                            >
+                                <div class="client-review-stars" aria-label="Five stars">
+                                    ★★★★★
+                                </div>
+
+                                <blockquote cite="https://sub.ireland724.info/s/explore/cordelli-realty-llc-203-856-4317">
+                                    “We had a great experience with Cordelli Realty…”
+                                </blockquote>
+
+                                <div class="client-review-footer">
+                                    <div>
+                                        <strong>Michael J.</strong>
+                                        <span>Client Review</span>
+                                    </div>
+
+                                    <span class="review-source review-source--google">
+                                        Google
+                                    </span>
+                                </div>
+                            </article>
+
+                            <article
+                                class="client-review"
+                                role="group"
+                                aria-roledescription="slide"
+                                aria-label="Review 6 of 6"
+                                aria-hidden="true"
+                            >
+                                <div class="client-review-stars" aria-label="Five stars">
+                                    ★★★★★
+                                </div>
+
+                                <blockquote cite="https://sub.ireland724.info/s/explore/cordelli-realty-llc-203-856-4317">
+                                    “Jake is very professional, super knowledgeable…”
+                                </blockquote>
+
+                                <div class="client-review-footer">
+                                    <div>
+                                        <strong>Green Beauty</strong>
                                         <span>Client Review</span>
                                     </div>
 
@@ -1283,33 +1377,15 @@
                 <div
                     class="review-dots"
                     id="review-dots"
-                    role="tablist"
-                    aria-label="Choose a client review"
+                    role="group"
+                    aria-label="Client review controls"
                 >
-                    <button
-                        class="review-dot is-active"
-                        type="button"
-                        role="tab"
-                        aria-selected="true"
-                        aria-label="Show review 1"
-                        data-review-index="0"
-                    ></button>
-                    <button
-                        class="review-dot"
-                        type="button"
-                        role="tab"
-                        aria-selected="false"
-                        aria-label="Show review 2"
-                        data-review-index="1"
-                    ></button>
-                    <button
-                        class="review-dot"
-                        type="button"
-                        role="tab"
-                        aria-selected="false"
-                        aria-label="Show review 3"
-                        data-review-index="2"
-                    ></button>
+                    <button class="review-dot" type="button" aria-label="Show review 1" aria-controls="review-carousel-track" aria-pressed="true" data-review-index="0"></button>
+                    <button class="review-dot" type="button" aria-label="Show review 2" aria-controls="review-carousel-track" aria-pressed="false" data-review-index="1"></button>
+                    <button class="review-dot" type="button" aria-label="Show review 3" aria-controls="review-carousel-track" aria-pressed="false" data-review-index="2"></button>
+                    <button class="review-dot" type="button" aria-label="Show review 4" aria-controls="review-carousel-track" aria-pressed="false" data-review-index="3"></button>
+                    <button class="review-dot" type="button" aria-label="Show review 5" aria-controls="review-carousel-track" aria-pressed="false" data-review-index="4"></button>
+                    <button class="review-dot" type="button" aria-label="Show review 6" aria-controls="review-carousel-track" aria-pressed="false" data-review-index="5"></button>
                 </div>
 
                 <div class="review-actions">
@@ -1335,8 +1411,15 @@
         <section class="cta-section" id="contact">
             <div class="container">
                 <div class="cta-banner">
-                    <div><h2>Let’s Talk Real Estate</h2><p>Whether you’re buying, selling or pursuing an investment opportunity, start with a direct conversation about the property and your goals.</p></div>
-                    <div class="cta-actions"><a class="button primary" href="tel:2038564317">Call / Text Jake</a><a class="button secondary" href="mailto:Jake@CordelliRealty.com">Email Jake</a></div>
+                    <div><h2>Let’s Talk Real Estate</h2>
+                        <p>Buying or selling in Connecticut? Reach Jake directly.</p>
+                        <div class="contact-details"><a href="tel:+12038564317">(203) 856-4317</a><a href="mailto:Jake@CordelliRealty.com">Jake@CordelliRealty.com</a></div>
+                    </div>
+                    <div class="cta-actions">
+                            <a class="button primary" href="tel:+12038564317"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"></path></svg>Call</a>
+                            <a class="button secondary" href="sms:+12038564317"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9 8.5 10 10 0 0 1-4.4-1L3 20.5l1.2-4.6A8 8 0 0 1 3 11.5 9 9 0 0 1 12 3a9 9 0 0 1 9 8.5zM8 10h8m-8 4h5"/></svg>Text</a>
+                            <a class="button secondary" href="mailto:Jake@CordelliRealty.com?subject=Property%20Consultation"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1345,15 +1428,19 @@
     <footer class="site-footer">
         <div class="container footer-grid">
             <div><div class="footer-brand">Cordelli Realty</div><div class="footer-copy">Connecticut Real Estate Broker · Commercial &amp; Residential Sales<br>License REB.0793614 · 282 Main Street, Wethersfield, CT · Established 2021</div></div>
-            <div class="footer-links"><a href="#listings">Listings</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+            <nav class="footer-links" aria-label="Footer"><a href="#listings">Listings</a><a href="#sold">Sold</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
         </div>
     </footer>
 
     <script>
+        // askingPrice is the final advertised price for this sale, before closing.
+        // Omit it when no matching listing can be verified.
         const salesTransactions = [
             {
                         "status": "SOLD",
                         "price": "$792,160",
+                        "askingPrice": 775000,
+                        "mlsId": "24204677",
                         "street": "52 Stonewall Road",
                         "locality": "Salem, Connecticut",
                         "specs": [
@@ -1367,8 +1454,7 @@
                         "placeholder": false,
                         "represented": "Seller",
                         "listingUrl": "https://www.zillow.com/homedetails/52-Stonewall-Rd-Salem-CT-06420/80398182_zpid/",
-                        "mediaSrc": "https://photos.zillowstatic.com/fp/5ea56f8bc00345691fffaf1113debbbe-cc_ft_1344.webp",
-                        "askingPrice": 775000
+                        "mediaSrc": "https://photos.zillowstatic.com/fp/5ea56f8bc00345691fffaf1113debbbe-cc_ft_1344.webp"
             },
             {
                         "status": "FOR SALE",
@@ -1445,6 +1531,8 @@
             {
                         "status": "SOLD",
                         "price": "$505,000",
+                        "askingPrice": 470000,
+                        "mlsId": "24213919",
                         "street": "11 Dorman Street",
                         "locality": "New Haven, Connecticut",
                         "specs": [
@@ -1458,9 +1546,7 @@
                         "placeholder": false,
                         "represented": "Seller",
                         "listingUrl": "https://www.zillow.com/homedetails/11-Dorman-St-New-Haven-CT-06511/57969729_zpid/",
-                        "mediaSrc": "https://photos.zillowstatic.com/fp/c2ddfdd9746cb16f3b308c505b700f5f-cc_ft_960.jpg",
-                        "askingPrice": 470000,
-                        "featuredResult": true
+                        "mediaSrc": "https://photos.zillowstatic.com/fp/c2ddfdd9746cb16f3b308c505b700f5f-cc_ft_960.jpg"
             },
             {
                         "status": "SOLD",
@@ -1482,6 +1568,8 @@
             {
                         "status": "SOLD",
                         "price": "$1,200,000",
+                        "askingPrice": 1300000,
+                        "mlsId": "170625002",
                         "street": "19-29 Chestnut Street",
                         "locality": "Willimantic, Connecticut",
                         "specs": [
@@ -1499,6 +1587,8 @@
             {
                         "status": "SOLD",
                         "price": "$615,000",
+                        "askingPrice": 650000,
+                        "mlsId": "24057860",
                         "street": "16 Pine Tree Hill Road",
                         "locality": "Newtown, Connecticut",
                         "specs": [
@@ -1516,6 +1606,8 @@
             {
                         "status": "SOLD",
                         "price": "$540,000",
+                        "askingPrice": 520000,
+                        "mlsId": "170608559",
                         "street": "15 Sachems Trail",
                         "locality": "Simsbury, Connecticut",
                         "specs": [
@@ -1533,6 +1625,8 @@
             {
                         "status": "SOLD",
                         "price": "$469,500",
+                        "askingPrice": 449900,
+                        "mlsId": "24207039",
                         "street": "80 Contour Drive",
                         "locality": "Cheshire, Connecticut",
                         "specs": [
@@ -1551,6 +1645,8 @@
             {
                         "status": "SOLD",
                         "price": "$420,000",
+                        "askingPrice": 460000,
+                        "priceHistoryUrl": "https://www.trulia.com/home/150-north-st-willimantic-ct-06226-2080048024",
                         "street": "150 North Street",
                         "locality": "Willimantic, Connecticut",
                         "specs": [
@@ -1568,6 +1664,8 @@
             {
                         "status": "SOLD",
                         "price": "$374,500",
+                        "askingPrice": 374500,
+                        "mlsId": "24037933",
                         "street": "106 Collelo Avenue",
                         "locality": "Moosup, Connecticut",
                         "specs": [
@@ -1585,6 +1683,8 @@
             {
                         "status": "SOLD",
                         "price": "$287,000",
+                        "askingPrice": 250000,
+                        "mlsId": "24110012",
                         "street": "67 Harold Road",
                         "locality": "Farmington, Connecticut",
                         "specs": [
@@ -1602,6 +1702,8 @@
             {
                         "status": "SOLD",
                         "price": "$241,000",
+                        "askingPrice": 210000,
+                        "mlsId": "24038075",
                         "street": "78 Webster Court",
                         "locality": "Newington, Connecticut",
                         "specs": [
@@ -1619,6 +1721,8 @@
             {
                         "status": "SOLD",
                         "price": "$240,000",
+                        "askingPrice": 239000,
+                        "mlsId": "24040148",
                         "street": "77 Kennedy Drive",
                         "locality": "Bridgeport, Connecticut",
                         "specs": [
@@ -1636,6 +1740,8 @@
             {
                         "status": "SOLD",
                         "price": "$195,000",
+                        "askingPrice": 199000,
+                        "mlsId": "170196649",
                         "street": "72 Prospect Street",
                         "locality": "Willimantic, Connecticut",
                         "specs": [
@@ -1653,6 +1759,8 @@
             {
                         "status": "SOLD",
                         "price": "$190,000",
+                        "askingPrice": 200000,
+                        "mlsId": "24055924",
                         "street": "24 Stony Brook Drive",
                         "locality": "Glastonbury, Connecticut",
                         "specs": [
@@ -1670,6 +1778,8 @@
             {
                         "status": "SOLD",
                         "price": "$180,000",
+                        "askingPrice": 194000,
+                        "mlsId": "170196548",
                         "street": "262 Church Street",
                         "locality": "Willimantic, Connecticut",
                         "specs": [
@@ -1702,23 +1812,6 @@
                         "represented": "Seller"
             }
 ];
-        const groups = {
-            "for-sale": {
-                label: "For Sale",
-                title: "Properties for Sale",
-                eyebrow: "Current Listings",
-                copy: "Active opportunities represented directly by Cordelli Realty.",
-                items: salesTransactions.filter(item => item.status === "FOR SALE" || item.status === "UNDER CONTRACT")
-            },
-            "sold": {
-                label: "Sold",
-                title: "Closed Sales",
-                eyebrow: "Transaction History",
-                copy: "Selected residential and commercial transactions completed for buyers and sellers.",
-                items: salesTransactions.filter(item => item.status === "SOLD")
-            }
-        };
-
         const parseAmount = value => {
             const text = String(value || "").toUpperCase().replaceAll(",", "").trim();
             const match = text.match(/[0-9]+(?:\.[0-9]+)?/);
@@ -1728,9 +1821,6 @@
             if (text.endsWith("K")) amount *= 1000;
             return amount;
         };
-
-        // Show closed sales in descending order of actual sale price.
-        groups.sold.items.sort((a, b) => parseAmount(b.price) - parseAmount(a.price));
 
         const formatTotal = amount => {
             let result;
@@ -1747,269 +1837,322 @@
             .replaceAll('"', "&quot;")
             .replaceAll("'", "&#039;");
 
-        const filterBar = document.getElementById("filter-bar");
-        const track = document.getElementById("listing-track");
-        const prev = document.getElementById("prev-listing");
-        const next = document.getElementById("next-listing");
-        const title = document.getElementById("listing-title");
-        const eyebrow = document.getElementById("listing-eyebrow");
-        const copy = document.getElementById("listing-copy");
-        let activeGroup = "for-sale";
-
         const houseIcon = `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 29 32 10l23 19"></path><path d="M15 26v29h34V26"></path><path d="M25 55V38h14v17"></path><path d="M20 31h8M36 31h8"></path></svg>`;
 
-        const cardMarkup = (item, index = 0) => {
-            const statusClass = item.status === "SOLD" ? "sold" : item.status === "UNDER CONTRACT" ? "contract" : "";
-            const specs = (item.specs || []).join(" &nbsp;•&nbsp; ");
-            const soldAmount = parseAmount(item.price);
-            const premium = soldAmount - item.askingPrice;
-            const hasPremium = item.status === "SOLD" && Number.isFinite(item.askingPrice) && premium > 0;
-            const overAsking = hasPremium
-                ? item.featuredResult
-                    ? `<div class="listing-over-asking featured-result"><strong>SOLD $${premium.toLocaleString("en-US")} ABOVE ASKING</strong><span class="result-detail">Originally listed at $${item.askingPrice.toLocaleString("en-US")} · ${(premium / item.askingPrice * 100).toFixed(2)}% over asking</span></div>`
-                    : `<div class="listing-over-asking"><strong>+$${premium.toLocaleString("en-US")} above asking</strong> (${(premium / item.askingPrice * 100).toFixed(2)}%)</div>`
-                : "";
-            const resultBadge = hasPremium && item.featuredResult
-                ? `<span class="result-badge">$${(premium / 1000).toFixed(0)}K OVER ASKING</span>`
-                : "";
-            const image = item.mediaType === "image" && item.mediaSrc
-                ? `<img src="${escapeHTML(item.mediaSrc)}" alt="${escapeHTML(item.alt || item.street)}" loading="${index === 0 ? "eager" : "lazy"}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ''} referrerpolicy="no-referrer" onerror="this.remove()">`
-                : "";
-            const link = item.listingUrl
-                ? `<a class="listing-link" href="${escapeHTML(item.listingUrl)}" target="_blank" rel="noopener">View Property →</a>`
-                : "";
-            return `<article class="listing-card" aria-label="${escapeHTML(item.status)}: ${escapeHTML(item.street)}, ${escapeHTML(item.price)}">
-                <div class="listing-media">
-                    <div class="media-fallback">${houseIcon}<span>${escapeHTML(item.street)}</span></div>
-                    ${image}
-                    <span class="status-badge ${statusClass}">${escapeHTML(item.status)}</span>
-                    ${resultBadge}
-                </div>
-                <div class="listing-body">
-                    <div class="listing-top"><div><div class="listing-address">${escapeHTML(item.street)}</div><div class="listing-city">${escapeHTML(item.locality)}</div></div><div class="listing-price">${escapeHTML(item.price)}</div></div>
-                    ${overAsking}
-                    <div class="listing-specs">${specs}${item.represented ? ` &nbsp;•&nbsp; ${escapeHTML(item.represented)}` : ""}</div>
-                    <p class="listing-description">${escapeHTML(item.description || "")}</p>
-                    ${link}
-                </div>
-            </article>`;
-        };
 
-        const renderFilters = () => {
-            filterBar.innerHTML = Object.entries(groups).map(([key, group]) => {
-                const total = group.items.reduce((sum, item) => sum + parseAmount(item.price), 0);
-                return `<button class="filter-button${key === activeGroup ? " is-active" : ""}" type="button" role="tab" aria-selected="${key === activeGroup}" aria-controls="listing-track" data-group="${key}"><span class="label">${group.label} (${group.items.length})</span><span class="total">${formatTotal(total)}</span></button>`;
-            }).join("");
-            filterBar.querySelectorAll("button").forEach(button => button.addEventListener("click", () => setGroup(button.dataset.group)));
-        };
-
-        const setGroup = key => {
-            if (!groups[key]) return;
-            activeGroup = key;
-            const group = groups[key];
-            title.textContent = group.title;
-            eyebrow.textContent = group.eyebrow;
-            copy.textContent = group.copy;
-            track.innerHTML = group.items.map(cardMarkup).join("");
-            track.scrollLeft = 0;
-            renderFilters();
-            updateArrows();
-        };
-
-        const updateArrows = () => {
-            prev.disabled = track.scrollLeft <= 2;
-            next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-        };
-
-        const scrollCards = direction => {
-            const card = track.querySelector(".listing-card");
-            if (!card) return;
-            const gap = 14;
-            track.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: "smooth" });
-        };
-
-        prev.addEventListener("click", () => scrollCards(-1));
-        next.addEventListener("click", () => scrollCards(1));
-        track.addEventListener("scroll", updateArrows, { passive: true });
-        window.addEventListener("resize", updateArrows);
-        track.addEventListener("keydown", event => {
-            if (event.key === "ArrowLeft") {
-                event.preventDefault();
-                scrollCards(-1);
-            }
-            if (event.key === "ArrowRight") {
-                event.preventDefault();
-                scrollCards(1);
-            }
+        const byId = id => document.getElementById(id);
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const themeButton = byId("theme-toggle");
+        function setTheme(dark) {
+            document.documentElement.dataset.theme = dark ? "dark" : "light";
+            byId("theme-color-meta").content = dark ? "#121820" : "#f4f0e8";
+            themeButton.setAttribute("aria-pressed", String(dark));
+        }
+        setTheme(document.documentElement.dataset.theme === "dark");
+        themeButton.addEventListener("click", () => {
+            setTheme(document.documentElement.dataset.theme !== "dark");
+            try { localStorage.setItem("cordelli-theme", document.documentElement.dataset.theme); } catch {}
         });
 
-        const themeToggle = document.getElementById("theme-toggle");
-        let theme = "light";
-        const applyTheme = () => {
-            document.documentElement.dataset.theme = theme;
-            document.documentElement.style.colorScheme = theme;
-            themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
-            document.getElementById("theme-color-meta").content = theme === "dark" ? "#121820" : "#f4f0e8";
-        };
-        themeToggle.addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; applyTheme(); });
-        applyTheme();
-        setGroup(activeGroup);
-    
-        // Client review slideshow
-        const reviewTrack = document.getElementById("review-carousel-track");
-        const reviewSlides = reviewTrack
-            ? Array.from(reviewTrack.querySelectorAll(".client-review"))
-            : [];
-        const reviewPreviousButton =
-            document.getElementById("review-previous");
-        const reviewNextButton =
-            document.getElementById("review-next");
-        const reviewDots = Array.from(
-            document.querySelectorAll(".review-dot")
-        );
-        const reviewCarouselShell =
-            document.querySelector(".review-carousel-shell");
-
-        let activeReviewIndex = 0;
-        let reviewAutoplayTimer = null;
-
-        const reducedMotionQuery = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        );
-
-        const showReview = (index) => {
-            if (!reviewTrack || !reviewSlides.length) {
-                return;
-            }
-
-            activeReviewIndex =
-                (index + reviewSlides.length) % reviewSlides.length;
-
-            reviewTrack.style.transform =
-                `translateX(-${activeReviewIndex * 100}%)`;
-
-            reviewSlides.forEach((slide, slideIndex) => {
-                const isActive = slideIndex === activeReviewIndex;
-                slide.setAttribute(
-                    "aria-hidden",
-                    String(!isActive)
-                );
-            });
-
-            reviewDots.forEach((dot, dotIndex) => {
-                const isActive = dotIndex === activeReviewIndex;
-                dot.classList.toggle("is-active", isActive);
-                dot.setAttribute(
-                    "aria-selected",
-                    String(isActive)
-                );
-            });
-        };
-
-        const stopReviewAutoplay = () => {
-            if (reviewAutoplayTimer !== null) {
-                window.clearInterval(reviewAutoplayTimer);
-                reviewAutoplayTimer = null;
-            }
-        };
-
-        const startReviewAutoplay = () => {
-            stopReviewAutoplay();
-
-            if (
-                reducedMotionQuery.matches ||
-                document.hidden ||
-                reviewSlides.length < 2
-            ) {
-                return;
-            }
-
-            reviewAutoplayTimer = window.setInterval(() => {
-                showReview(activeReviewIndex + 1);
-            }, 7000);
-        };
-
-        reviewPreviousButton?.addEventListener("click", () => {
-            showReview(activeReviewIndex - 1);
-            startReviewAutoplay();
+        // The same links work in the mobile disclosure and the desktop navigation.
+        const menu = byId("menu-toggle");
+        const nav = byId("main-nav");
+        const closeMenu = () => menu.setAttribute("aria-expanded", "false");
+        menu.addEventListener("click", () => {
+            menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
         });
-
-        reviewNextButton?.addEventListener("click", () => {
-            showReview(activeReviewIndex + 1);
-            startReviewAutoplay();
-        });
-
-        reviewDots.forEach((dot) => {
-            dot.addEventListener("click", () => {
-                showReview(
-                    Number(dot.dataset.reviewIndex)
-                );
-                startReviewAutoplay();
-            });
-        });
-
-        reviewCarouselShell?.addEventListener(
-            "mouseenter",
-            stopReviewAutoplay
-        );
-        reviewCarouselShell?.addEventListener(
-            "mouseleave",
-            startReviewAutoplay
-        );
-        reviewCarouselShell?.addEventListener(
-            "focusin",
-            stopReviewAutoplay
-        );
-        reviewCarouselShell?.addEventListener(
-            "focusout",
-            () => {
-                window.setTimeout(() => {
-                    if (!reviewCarouselShell.contains(document.activeElement)) {
-                        startReviewAutoplay();
-                    }
-                }, 0);
-            }
-        );
-
-        let reviewTouchStartX = null;
-
-        reviewCarouselShell?.addEventListener("touchstart", (event) => {
-            reviewTouchStartX = event.changedTouches[0]?.clientX ?? null;
-            stopReviewAutoplay();
-        }, { passive: true });
-
-        reviewCarouselShell?.addEventListener("touchend", (event) => {
-            if (reviewTouchStartX === null) return;
-            const endX = event.changedTouches[0]?.clientX ?? reviewTouchStartX;
-            const delta = endX - reviewTouchStartX;
-            reviewTouchStartX = null;
-
-            if (Math.abs(delta) > 42) {
-                showReview(activeReviewIndex + (delta < 0 ? 1 : -1));
-            }
-            startReviewAutoplay();
-        }, { passive: true });
-
-        document.addEventListener("visibilitychange", () => {
-            if (document.hidden) {
-                stopReviewAutoplay();
-            } else {
-                startReviewAutoplay();
+        function closeOutsideMenu(event) {
+            if (!menu.contains(event.target) && !nav.contains(event.target)) closeMenu();
+        }
+        document.addEventListener("click", closeOutsideMenu);
+        document.addEventListener("focusin", closeOutsideMenu);
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+                closeMenu();
+                menu.focus();
             }
         });
+        nav.addEventListener("click", closeMenu);
+        window.matchMedia("(max-width: 820px)").addEventListener?.("change", closeMenu);
 
-        if (
-            typeof reducedMotionQuery.addEventListener === "function"
-        ) {
-            reducedMotionQuery.addEventListener(
-                "change",
-                startReviewAutoplay
-            );
+        const available = salesTransactions.filter(item => item.status === "FOR SALE");
+        const pending = salesTransactions.filter(item => item.status === "UNDER CONTRACT");
+        const closed = salesTransactions.filter(item => item.status === "SOLD")
+            .sort((a, b) => parseAmount(b.price) - parseAmount(a.price));
+        const total = list => list.reduce((sum, item) => sum + parseAmount(item.price), 0);
+        const dollars = amount => "$" + amount.toLocaleString("en-US");
+        const listings = [...available, ...pending];
+        const groups = {
+            "for-sale": {
+                label: "For Sale", title: "Properties for Sale", eyebrow: "Current Listings", items: listings,
+                copy: [available.length + " for sale", pending.length && pending.length + " under contract"].filter(Boolean).join(" · ")
+            },
+            sold: {
+                label: "Sold", title: "Closed Sales", eyebrow: "Transaction History", items: closed,
+                copy: dollars(total(closed)) + " sold · Highest price first"
+            }
+        };
+        const icon = data => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${data}"/></svg>`;
+        const expandIcon = icon("M9 4H4v5m0-5 6 6m5-6h5v5m0-5-6 6M4 15v5h5m-5 0 6-6m10 1v5h-5m5 0-6-6");
+        const externalIcon = icon("M7 17 17 7M7 7h10v10");
+
+        function saleResult(item) {
+            if (item.status !== "SOLD" || item.represented !== "Seller") return "";
+            if (!Number.isFinite(item.askingPrice) || item.askingPrice <= 0) return "";
+            const premium = parseAmount(item.price) - item.askingPrice;
+            if (premium <= 2000) return "";
+            const percent = (premium * 100 / item.askingPrice).toFixed(2);
+            return `<div class="listing-over-asking" title="Asking price ${dollars(item.askingPrice)}"><strong>+${dollars(premium)} above asking</strong> <span>(${percent}%)</span></div>`;
         }
 
-        showReview(0);
-        startReviewAutoplay();
+        function cardMarkup(item, index) {
+            const status = item.status === "SOLD" ? "sold" : item.status === "UNDER CONTRACT" ? "contract" : "";
+            const street = escapeHTML(item.street);
+            const city = escapeHTML(item.locality);
+            const result = saleResult(item);
+            const role = status === "sold" && item.represented
+                ? `<span class="listing-role"><span class="visually-hidden">Represented </span>${escapeHTML(item.represented)}</span>` : "";
+            const zillow = item.listingUrl
+                ? `<a class="listing-link" href="${escapeHTML(item.listingUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View ${street} on Zillow in a new tab">View on Zillow ${externalIcon}</a>` : "";
+            const image = item.mediaSrc
+                ? `<img src="${escapeHTML(item.mediaSrc)}" alt="${escapeHTML(item.alt || item.street)}" loading="${index === 0 ? "eager" : "lazy"}" decoding="async" referrerpolicy="no-referrer">
+                   <button type="button" class="zoom" aria-label="Enlarge photo of ${street}" aria-haspopup="dialog" hidden>${expandIcon}</button>` : "";
+            return `<article class="listing-card${item.status === "SOLD" ? " closed" : ""}" aria-label="${street}, ${city}">
+                <div class="listing-media">
+                    <div class="media-fallback" aria-hidden="true">${houseIcon}<span>${street}</span></div>
+                    ${image}
+                    <span class="status-badge ${status}">${escapeHTML(item.status)}</span>
+                </div>
+                <div class="listing-body">
+                    <div class="listing-top"><h3 class="listing-address">${street}</h3><div class="listing-price">${escapeHTML(item.price)}</div></div>
+                    <div class="listing-city">${city}</div>
+                    ${result}
+                    <div class="listing-specs">${item.specs.map(spec => "<span>" + escapeHTML(spec) + "</span>").join("")}${role}</div>
+                    <p class="listing-description">${escapeHTML(item.description)}</p>
+                    ${status !== "sold" && item.represented ? `<p class="listing-role">Represented ${escapeHTML(item.represented.toLowerCase())}</p>` : ""}
+                    ${zillow}
+                </div>
+            </article>`;
+        }
 
-</script>
+        const track = byId("listing-track");
+        const filterBar = byId("filter-bar");
+        const search = byId("search");
+        const prev = byId("prev-listing");
+        const next = byId("next-listing");
+        const range = byId("listing-range");
+        const viewer = byId("photo-viewer");
+        const photo = byId("photo-image");
+        let groupKey, cards = [];
+        let visibleCards = [];
+
+        // Enable zoom once the photo loads. Failed images leave the address visible.
+        track.addEventListener("load", event => {
+            if (event.target.matches("img")) {
+                event.target.nextElementSibling.hidden = typeof viewer.showModal !== "function";
+            }
+        }, true);
+        track.addEventListener("error", event => {
+            if (event.target.matches("img")) event.target.hidden = true;
+        }, true);
+        track.addEventListener("click", event => {
+            const button = event.target.closest(".zoom");
+            if (!button) return;
+            const img = button.previousElementSibling;
+            photo.alt = img.alt;
+            photo.src = img.currentSrc || img.src;
+            const card = button.closest("article");
+            byId("photo-caption").textContent = card.getAttribute("aria-label") + " · " + card.querySelector(".listing-price").textContent;
+            viewer.showModal();
+        });
+        byId("close-photo").addEventListener("click", () => viewer.close());
+        viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
+        viewer.addEventListener("close", () => photo.removeAttribute("src"));
+        photo.addEventListener("error", () => { if (viewer.open) viewer.close(); });
+
+        // Use the rendered card positions so paging stays accurate at every breakpoint.
+        const columnCount = () => Number(getComputedStyle(track).getPropertyValue("--columns")) || 1;
+        function firstIndex() {
+            const x = track.getBoundingClientRect().left;
+            const index = visibleCards.findIndex(card => card.getBoundingClientRect().left >= x - card.offsetWidth / 2);
+            return Math.max(0, index);
+        }
+        function updatePager() {
+            if (!visibleCards.length) return;
+            const start = firstIndex() + 1;
+            const end = Math.min(start + columnCount() - 1, visibleCards.length);
+            const text = (end === start ? start : start + "–" + end) + " of " + visibleCards.length;
+            if (range.textContent !== text) range.textContent = text;
+            prev.disabled = start <= 1;
+            next.disabled = end >= visibleCards.length;
+        }
+        function layout() {
+            const overflow = visibleCards.length > columnCount();
+            track.tabIndex = overflow ? 0 : -1;
+            byId("listing-copy").classList.toggle("visually-hidden", groupKey === "sold");
+            byId("property-search").hidden = groupKey !== "sold";
+            prev.hidden = next.hidden = !overflow;
+            if (overflow) {
+                const mediaHeight = visibleCards[0].querySelector(".listing-media").offsetHeight;
+                track.parentElement.style.setProperty("--image-center", (mediaHeight / 2 + 4) + "px");
+                updatePager();
+            } else {
+                range.textContent = "";
+            }
+        }
+        function goToCard(index) {
+            const card = visibleCards[Math.min(Math.max(0, index), visibleCards.length - 1)];
+            if (!card) return;
+            const left = card.getBoundingClientRect().left - visibleCards[0].getBoundingClientRect().left;
+            track.scrollTo({ left, behavior: reducedMotion.matches ? "auto" : "smooth" });
+        }
+        prev.addEventListener("click", () => goToCard(firstIndex() - 1));
+        next.addEventListener("click", () => goToCard(firstIndex() + 1));
+        track.addEventListener("scroll", updatePager, { passive: true });
+        window.addEventListener("resize", layout);
+        track.addEventListener("keydown", event => {
+            if (event.target !== track) return;
+            const current = firstIndex();
+            const target = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: visibleCards.length - 1 }[event.key];
+            if (Number.isFinite(target)) {
+                event.preventDefault();
+                goToCard(target);
+            }
+        });
+        const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+        function applySearch() {
+            const terms = normalize(search.value).split(" ");
+            visibleCards = cards.filter((card, index) => {
+                const item = groups[groupKey].items[index];
+                const address = normalize(item.street + " " + item.locality);
+                card.hidden = !terms.every(term => address.includes(term));
+                return !card.hidden;
+            });
+            byId("no-matches").hidden = visibleCards.length > 0;
+            track.hidden = !visibleCards.length;
+            track.scrollLeft = 0;
+            byId("search-status").textContent = search.value ? visibleCards.length + (visibleCards.length === 1 ? " matching sale" : " matching sales") : "";
+            layout();
+        }
+        search.addEventListener("input", applySearch);
+        byId("clear-search").addEventListener("click", () => {
+            search.value = "";
+            applySearch();
+            search.focus();
+        });
+
+        filterBar.innerHTML = Object.entries(groups).map(([key, group]) =>
+            `<button class="filter-button" type="button" data-group="${key}" aria-controls="listing-track"><span class="label">${group.label} (${group.items.length})</span><span class="total">${formatTotal(total(group.items))}</span></button>`
+        ).join("");
+        const buttons = [...filterBar.children];
+        function setGroup(key, reset = false) {
+            if (groupKey === key && !reset) return;
+            const changed = groupKey !== key;
+            groupKey = key;
+            const group = groups[key];
+            buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.group === key)));
+            byId("listing-eyebrow").textContent = group.eyebrow;
+            byId("listing-title").textContent = group.title;
+            byId("listing-copy").textContent = group.copy;
+            if (changed) {
+                track.innerHTML = group.items.map(cardMarkup).join("");
+                cards = [...track.children];
+            }
+            search.value = "";
+            applySearch();
+        }
+        buttons.forEach(button => button.addEventListener("click", () => {
+            const key = button.dataset.group;
+            setGroup(key);
+            const hash = key === "sold" ? "#sold" : "#listings";
+            try { history.replaceState(null, "", hash); } catch {}
+        }));
+        function horizontalKeys(parent, elements) {
+            parent.addEventListener("keydown", event => {
+                const current = elements.indexOf(event.target);
+                if (current < 0) return;
+                const target = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: elements.length - 1 }[event.key];
+                if (!Number.isFinite(target)) return;
+                event.preventDefault();
+                const control = elements[(target + elements.length) % elements.length];
+                control.focus();
+                control.click();
+            });
+        }
+        horizontalKeys(filterBar, buttons);
+        const groupFromHash = hash => hash === "#sold" ? "sold" : "for-sale";
+        setGroup(groupFromHash(location.hash));
+        document.querySelectorAll('a[href="#sold"], a[href="#listings"]').forEach(link => {
+            link.addEventListener("click", event => {
+                if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) setGroup(groupFromHash(link.hash), true);
+            });
+        });
+        window.addEventListener("hashchange", () => {
+            if (["#listings", "#sold", ""].includes(location.hash)) setGroup(groupFromHash(location.hash));
+        });
+
+        // Pause automatic movement while a review is being read.
+        const reviewTrack = byId("review-carousel-track");
+        const reviewShell = document.querySelector(".review-carousel-shell");
+        const reviewSlides = [...reviewTrack.children];
+        const dots = [...document.querySelectorAll(".review-dot")];
+        const reviewSection = byId("reviews");
+        let reviewIndex = 0;
+        let timer = null;
+        let hovering = false;
+        let startTouch = null;
+        function showReview(index) {
+            reviewIndex = (index + reviewSlides.length) % reviewSlides.length;
+            reviewTrack.style.transform = "translateX(-" + (100 * reviewIndex) + "%)";
+            reviewSlides.forEach((slide, i) => {
+                slide.setAttribute("aria-hidden", String(i !== reviewIndex));
+                dots[i].setAttribute("aria-pressed", String(i === reviewIndex));
+            });
+        }
+        function updateReviews() {
+            clearInterval(timer);
+            const automatic = !reducedMotion.matches && !document.hidden && !hovering &&
+                !startTouch && !reviewSection.contains(document.activeElement);
+            reviewTrack.setAttribute("aria-live", automatic ? "off" : "polite");
+            if (automatic) timer = setInterval(() => showReview(reviewIndex + 1), 7000);
+        }
+        function chooseReview(index) {
+            showReview(index);
+            updateReviews();
+        }
+        byId("review-previous").addEventListener("click", () => chooseReview(reviewIndex - 1));
+        byId("review-next").addEventListener("click", () => chooseReview(reviewIndex + 1));
+        dots.forEach((dot, i) => dot.addEventListener("click", () => chooseReview(i)));
+        horizontalKeys(byId("review-dots"), dots);
+        reviewSection.addEventListener("pointerenter", event => {
+            if (event.pointerType === "mouse") { hovering = true; updateReviews(); }
+        });
+        reviewSection.addEventListener("pointerleave", event => {
+            if (event.pointerType === "mouse") { hovering = false; updateReviews(); }
+        });
+        reviewSection.addEventListener("focusin", updateReviews);
+        reviewSection.addEventListener("focusout", () => queueMicrotask(updateReviews));
+        reviewShell.addEventListener("touchstart", event => {
+            startTouch = event.touches.length === 1 ? event.touches[0] : null;
+            updateReviews();
+        }, { passive: true });
+        reviewShell.addEventListener("touchend", event => {
+            if (!startTouch) return;
+            const dx = event.changedTouches[0].clientX - startTouch.clientX;
+            const dy = event.changedTouches[0].clientY - startTouch.clientY;
+            startTouch = null;
+            if (Math.abs(dx) > Math.max(44, Math.abs(dy))) chooseReview(reviewIndex + (dx < 0 ? 1 : -1));
+            else updateReviews();
+        }, { passive: true });
+        reviewShell.addEventListener("touchcancel", () => {
+            startTouch = null;
+            updateReviews();
+        }, { passive: true });
+        document.addEventListener("visibilitychange", updateReviews);
+        reducedMotion.addEventListener?.("change", updateReviews);
+        showReview(0);
+        updateReviews();
+
+    </script>
 </body>
 </html>
