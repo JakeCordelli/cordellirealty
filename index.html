@@ -521,21 +521,9 @@
             box-shadow: var(--shadow);
             overflow: hidden;
         }
-        .about-panel summary {
-            padding: 25px 30px;
-            list-style: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-        }
-        .about-panel summary::-webkit-details-marker { display: none; }
+        .about-heading { padding: 25px 30px; }
         .about-title { margin: 0; font-weight: 500; text-wrap: balance; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1; }
         .about-subtitle { margin-top: 8px; color: var(--muted); font-size: 0.86rem; }
-        .about-toggle-label { min-width: 105px; padding: 9px 13px; border: 1px solid var(--gold-soft); border-radius: 999px; color: var(--accent); font-size: 0.8rem; font-weight: 700; text-align: center; }
-        .about-panel[open] .show-label { display: none; }
-        .about-panel:not([open]) .hide-label { display: none; }
         .about-content { padding: 0 30px 30px; }
         .about-intro { max-width: 920px; margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
         .about-pillars { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 28px; }
@@ -820,7 +808,7 @@
         .footer-links { flex-wrap: wrap; }
         .footer-grid { padding-block: 20px; }
         :focus-visible { outline: 3px solid #1670bf; outline-offset: 3px; }
-        .proof-item:focus-visible, .filter-button:focus-visible, summary:focus-visible { outline-offset: -4px; }
+        .proof-item:focus-visible, .filter-button:focus-visible { outline-offset: -4px; }
         .filter-button[aria-pressed="true"]:focus-visible, .cta-banner :focus-visible { outline-color: #54bcff; }
         .listings-section:focus { outline: none; }
 
@@ -920,7 +908,7 @@
             .listing-address { font-size: 1.14rem; }
             .listing-price { font-size: 1.14rem; }
             .about-section { padding: 0 0 42px; }
-            .about-panel summary { padding: 23px 20px; display: grid; gap: 15px; justify-items: start; }
+            .about-heading { padding: 23px 20px; }
             .about-title { line-height: 1.14; }
             .about-content { padding: 0 20px 24px; }
             .about-pillars { grid-template-columns: 1fr; margin-top: 20px; }
@@ -1070,11 +1058,11 @@
 
         <section class="about-section" id="about">
             <div class="container">
-                <details class="about-panel" open>
-                    <summary>
-                        <div><h2 class="about-title">Why Work Directly with Jake?</h2><div class="about-subtitle">Broker-owner attention, high-value transaction experience and professional presentation.</div></div>
-                        <div class="about-toggle-label"><span class="show-label">Show Details</span><span class="hide-label">Hide Details</span></div>
-                    </summary>
+                <div class="about-panel">
+                    <div class="about-heading">
+                        <h2 class="about-title">Why Work Directly with Jake?</h2>
+                        <div class="about-subtitle">Broker-owner attention, high-value transaction experience and professional presentation.</div>
+                    </div>
                     <div class="about-content">
                         <p class="about-intro">I’m Jake Cordelli, a licensed Connecticut real estate broker and the founder and owner of Cordelli Realty. I help clients buy and sell residential and commercial property with direct guidance, organized execution and a deliberately limited client load.</p>
                         <div class="about-pillars">
@@ -1090,7 +1078,7 @@
                             <div class="about-row"><div class="about-num">5</div><strong>Professional real estate photographer</strong><span>Hands-on understanding of composition, light, editing and the visual details that shape first impressions.</span></div>
                         </div>
                     </div>
-                </details>
+                </div>
             </div>
         </section>
 
