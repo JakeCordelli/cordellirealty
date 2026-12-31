@@ -230,6 +230,7 @@
             position: relative;
             min-height: 378px;
             border: 1px solid var(--line);
+            border-left-color: transparent;
             border-radius: 24px;
             background-color: var(--paper);
             background-image:
@@ -240,6 +241,8 @@
                 var(--hero-scene);
             background-position: center, right 55%;
             background-size: cover;
+            background-origin: border-box;
+            background-repeat: no-repeat;
             box-shadow: var(--shadow);
             display: grid;
             grid-template-columns: clamp(160px, 17vw, 212px) minmax(0, 1fr);
