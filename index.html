@@ -508,8 +508,6 @@
         .listing-specs > span + span::before { content: "•"; font-size: .7em; vertical-align: middle; margin: 0 6px; color: var(--muted); }
         .listing-description:last-child { margin-bottom: 0; }
         .listing-description { margin: 12px 0 14px; color: var(--ink-soft); font-size: .9rem; line-height: 1.55; overflow-wrap: anywhere; }
-        p.listing-role { font-size: .8rem; color: var(--muted); margin: auto 0 0; }
-        p.listing-role + .listing-link { margin-top: 6px; }
         .listing-link { display: inline-flex; align-self: flex-end; margin-top: auto; align-items: center; gap: 5px; text-decoration: none; color: var(--accent); min-height: 44px; font-weight: 650; font-size: .85rem; }
         .listing-link:hover { text-decoration: underline; text-underline-offset: 4px; }
         .listing-link svg { width: 16px; height: 16px; }
@@ -1871,7 +1869,6 @@
                     ${result}
                     <div class="listing-specs">${item.specs.map(spec => "<span>" + escapeHTML(spec) + "</span>").join("")}${role}</div>
                     <p class="listing-description">${escapeHTML(item.description)}</p>
-                    ${status !== "sold" && item.represented ? `<p class="listing-role">Represented ${escapeHTML(item.represented.toLowerCase())}</p>` : ""}
                     ${zillow}
                 </div>
             </article>`;
